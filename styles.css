@@ -1394,6 +1394,8 @@ code {
 .banner-violet { background: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(13, 20, 36, 0.9) 100%); }
 .banner-emerald { background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(13, 20, 36, 0.9) 100%); }
 .banner-amber { background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(13, 20, 36, 0.9) 100%); }
+.banner-rose { background: linear-gradient(135deg, rgba(244, 63, 94, 0.18) 0%, rgba(13, 20, 36, 0.9) 100%); }
+.banner-indigo { background: linear-gradient(135deg, rgba(99, 102, 241, 0.18) 0%, rgba(13, 20, 36, 0.9) 100%); }
 
 .banner-icon i {
   font-size: 2.8rem;
@@ -1481,6 +1483,12 @@ code {
   border-top: 1px solid var(--border-glass);
 }
 
+.proj-links-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .proj-icon-btn {
   width: 34px;
   height: 34px;
@@ -1493,11 +1501,14 @@ code {
   color: var(--text-secondary);
   font-size: 1.05rem;
   transition: all var(--transition);
+  text-decoration: none;
 }
 
 .proj-icon-btn:hover {
   color: var(--accent);
   border-color: var(--border-accent);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
 }
 
 /* -------------------- TECH RADAR / SKILLS -------------------- */

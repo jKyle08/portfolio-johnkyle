@@ -524,6 +524,35 @@ document.addEventListener('DOMContentLoaded', () => {
   const openProjBtns = document.querySelectorAll('.open-proj-details');
 
   const blueprints = {
+    jsonkit: {
+      title: 'JSON Kit (JK.) • Local-First JSON Workspace & Developer Toolkit',
+      category: 'Developer Tooling & Offline-Ready PWA',
+      overview: 'Modern, local-first browser workspace engineered for editing, validating, exploring, comparing, transforming, and generating JSON with a strict zero-persistence architecture—zero backend, zero database, and zero document storage.',
+      deliverables: [
+        'Multi-tab Monaco Editor supporting strict JSON & JSONC modes, split view, code folding, formatting, minification, recursive key sorting, and non-destructive syntax error editing.',
+        'Virtualized lazy Tree View and Table View (powered by TanStack Virtual) with JSON Pointer, JSONPath search, sorting, filtering, structural statistics, and CSV export.',
+        'Side-by-side, Unified, and Tree JSON Diff engine supporting index-based or identity-property array matching, path ignoring, and JSON report export.',
+        'Ajv Draft 2020-12 JSON Schema Validator, bidirectional JSON ↔ YAML/CSV/XML converters with XXE/DOCTYPE protection, and Code Generator for TypeScript, C#, and Java.',
+        'Deterministic schema-driven Mock Data Generator (@faker-js/faker), multi-file ZIP archive export, and offline-ready Vite PWA verified with Vitest and Playwright E2E tests.'
+      ],
+      stack: ['TypeScript', 'React 19', 'Monaco Editor', 'Zustand', 'Tailwind CSS 4', 'Ajv', 'TanStack Virtual', 'Vite PWA', 'Vitest & Playwright'],
+      githubUrl: 'https://github.com/jKyle08/jk-json-studio'
+    },
+    amortiflow: {
+      title: 'AmortiFlow • Advanced Loan Amortization & Financial Cashflow Engine',
+      category: 'Fintech & Financial Engineering',
+      overview: 'High-precision debt amortization and financial scenario simulation platform engineered to model complex repayment schedules, multi-tier extra principal allocations, repricing cycles, and interest savings metrics.',
+      deliverables: [
+        'Multi-tier extra principal engine supporting monthly recurring payments, 13th-month annual bonuses, and periodic multi-year repricing payments.',
+        'Precision financial calculation algorithms accurately computing compound interest accruals, amortization schedules, and principal payoff horizons.',
+        'Custom scheduled lump-sum and advance payment simulator with instant schedule recalibration.',
+        'Real-time interactive data visualization and schedule tables with principal vs. interest breakdown curves.',
+        'Comprehensive export pipeline supporting JSON state serialization, CSV data tables, and print-ready financial audit summaries.'
+      ],
+      stack: ['JavaScript (ES6+)', 'Financial Modeling', 'CSS3 Glassmorphism', 'HTML5', 'Chart.js / Analytics', 'CSV/PDF Export Engine'],
+      githubUrl: 'https://github.com/jKyle08/amortiflow',
+      liveUrl: 'https://jkyle08.github.io/amortiflow/'
+    },
     scohis: {
       title: 'South Cotabato One Health Information System (UHC)',
       category: 'Government Health & Citizen Informatics',
@@ -535,7 +564,8 @@ document.addEventListener('DOMContentLoaded', () => {
         'Automated health audit and epidemiological reports generated dynamically via Crystal Reports.',
         'RESTful API integration facilitating seamless synchronization across municipal health centers and provincial hospitals.'
       ],
-      stack: ['C#', '.NET Core', 'ASP.NET MVC', 'MS SQL Server', 'REST APIs', 'Crystal Reports', 'Bootstrap 5', 'JavaScript']
+      stack: ['C#', '.NET Core', 'ASP.NET MVC', 'MS SQL Server', 'REST APIs', 'Crystal Reports', 'Bootstrap 5', 'JavaScript'],
+      githubUrl: 'https://github.com/jKyle08'
     },
     eulap: {
       title: 'Eulap Multi-Tenant Enterprise ERP & Accounting Suite',
@@ -548,7 +578,8 @@ document.addEventListener('DOMContentLoaded', () => {
         'Multi-tenant relational database structure powered by MySQL with optimized indexing.',
         'Automated report generation using JasperReports for tax audits and financial statements.'
       ],
-      stack: ['Java', 'Spring Boot', 'Hibernate / JPA', 'JSP', 'MySQL Server', 'JasperReports', 'Bootstrap', 'Agile Scrum']
+      stack: ['Java', 'Spring Boot', 'Hibernate / JPA', 'JSP', 'MySQL Server', 'JasperReports', 'Bootstrap', 'Agile Scrum'],
+      githubUrl: 'https://github.com/jKyle08'
     },
     philhealth: {
       title: 'PhilHealth Claims & Hospital Billing Engine',
@@ -560,7 +591,8 @@ document.addEventListener('DOMContentLoaded', () => {
         'High-security network and workstation infrastructure maintenance ensuring 99.9% uptime for digital claims submission.',
         'Audit trail generation to monitor claim approval turnarounds and reimbursement metrics.'
       ],
-      stack: ['Healthcare Informatics', 'PhilHealth Protocol', 'SQL Data Management', 'Network Diagnostics', 'Billing Automation']
+      stack: ['Healthcare Informatics', 'PhilHealth Protocol', 'SQL Data Management', 'Network Diagnostics', 'Billing Automation'],
+      githubUrl: 'https://github.com/jKyle08'
     },
     gateway: {
       title: 'Universal Microservices Gateway & REST Hub',
@@ -572,7 +604,8 @@ document.addEventListener('DOMContentLoaded', () => {
         'Docker containerized deployment for seamless scalability across Linux host nodes.',
         'Resilient fallback handling and payload validation pipelines.'
       ],
-      stack: ['.NET Core', 'Spring Cloud', 'Docker', 'RESTful Services', 'PostgreSQL', 'JSON Schema Validation']
+      stack: ['.NET Core', 'Spring Cloud', 'Docker', 'RESTful Services', 'PostgreSQL', 'JSON Schema Validation'],
+      githubUrl: 'https://github.com/jKyle08'
     },
     automation: {
       title: 'Event-Driven AI & n8n Workflow Automation Hub',
@@ -584,7 +617,8 @@ document.addEventListener('DOMContentLoaded', () => {
         'Automated multi-branch error handling and logging via event webhooks.',
         'Integration with developer tooling (Cursor, GitHub Copilot, Antigravity) to accelerate feature delivery.'
       ],
-      stack: ['n8n Automation', 'OpenAI API', 'Claude API', 'Gemini API', 'Webhooks', 'REST APIs', 'Node.js']
+      stack: ['n8n Automation', 'OpenAI API', 'Claude API', 'Gemini API', 'Webhooks', 'REST APIs', 'Node.js'],
+      githubUrl: 'https://github.com/jKyle08'
     }
   };
 
@@ -614,10 +648,14 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </div>
 
-        <div style="margin-top: 10px;">
-          <a href="https://github.com/jKyle08" target="_blank" rel="noopener noreferrer" class="btn btn-primary w-full">
-            <i class="fa-brands fa-github mr-2"></i> Inspect GitHub Repositories
+        <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="${data.githubUrl || 'https://github.com/jKyle08'}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex: 1; justify-content: center;">
+            <i class="fa-brands fa-github mr-2"></i> ${data.githubUrl ? 'View GitHub Repo' : 'GitHub Profile'}
           </a>
+          ${data.liveUrl ? `
+          <a href="${data.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="flex: 1; justify-content: center;">
+            <i class="fa-solid fa-arrow-up-right-from-square mr-2"></i> Launch Live App
+          </a>` : ''}
         </div>
       </div>
     `;
@@ -726,12 +764,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     projects: () => `
 <div class="term-line cmd-output">
-  <strong>[Featured Systems]</strong><br>
-  1. <strong>SCOHIS-01:</strong> South Cotabato One Health System (.NET Core / MS SQL / UHC)<br>
-  2. <strong>ERP-FIN-02:</strong> Eulap Multi-Tenant Enterprise ERP Suite (Java Spring Boot / MySQL)<br>
-  3. <strong>MED-BILL-03:</strong> PhilHealth Claims &amp; Hospital Billing Hub (Lariosa Clinic)<br>
-  4. <strong>API-GATE-04:</strong> Universal Microservices REST Gateway (.NET Core / Docker)<br>
-  5. <strong>AUTO-AI-05:</strong> Event-Driven AI &amp; n8n Automation Engine (Webhooks / LLMs)
+  <strong>[Featured Systems &amp; Open Source Projects]</strong><br>
+  1. <strong>JSON-KIT-01:</strong> JSON Kit (JK.) &bull; Local-First JSON Studio &amp; PWA (TypeScript / React 19 / Monaco)<br>
+  2. <strong>AMORT-FIN-02:</strong> AmortiFlow &bull; Advanced Loan Amortization Engine (JS ES6+ / Analytics)<br>
+  3. <strong>SCOHIS-03:</strong> South Cotabato One Health System (.NET Core / MS SQL / UHC)<br>
+  4. <strong>ERP-FIN-04:</strong> Eulap Multi-Tenant Enterprise ERP Suite (Java Spring Boot / MySQL)<br>
+  5. <strong>MED-BILL-05:</strong> PhilHealth Claims &amp; Hospital Billing Hub (Lariosa Clinic)<br>
+  6. <strong>API-GATE-06:</strong> Universal Microservices REST Gateway (.NET Core / Docker)<br>
+  7. <strong>AUTO-AI-07:</strong> Event-Driven AI &amp; n8n Automation Engine (Webhooks / LLMs)
 </div>`,
 
     experience: () => `
@@ -857,6 +897,8 @@ document.addEventListener('DOMContentLoaded', () => {
     { title: 'Professional Background', icon: 'fa-solid fa-id-card', action: () => scrollToId('#about'), cat: 'Navigation' },
     { title: 'Career Experience & Track Record', icon: 'fa-solid fa-briefcase', action: () => scrollToId('#experience'), cat: 'Navigation' },
     { title: 'Featured Systems & Case Studies', icon: 'fa-solid fa-cubes', action: () => scrollToId('#projects'), cat: 'Navigation' },
+    { title: 'JSON Kit (JK.) • Local-First JSON Studio', icon: 'fa-solid fa-code', action: () => { scrollToId('#projects'); openBlueprint('jsonkit'); }, cat: 'Project' },
+    { title: 'AmortiFlow • Loan Amortization Engine', icon: 'fa-solid fa-calculator', action: () => { scrollToId('#projects'); openBlueprint('amortiflow'); }, cat: 'Project' },
     { title: 'Core Technical Radar & AI Skills', icon: 'fa-solid fa-microchip', action: () => scrollToId('#skills'), cat: 'Navigation' },
     { title: 'AI & n8n Automation Hub', icon: 'fa-solid fa-wand-magic-sparkles', action: () => { scrollToId('#projects'); openBlueprint('automation'); }, cat: 'System' },
     { title: 'Developer CLI Console', icon: 'fa-solid fa-terminal', action: () => scrollToId('#terminal'), cat: 'Navigation' },
