@@ -1,0 +1,358 @@
+import type { ProjectItem, ProjectCategory } from '@/types/portfolio';
+
+export const PROJECT_CATEGORIES: ('All' | ProjectCategory)[] = [
+  'All',
+  'Enterprise Systems',
+  'Web Applications',
+  'Mobile Applications',
+  'Developer Tools',
+  'Personal Projects',
+];
+
+export const projectsData: ProjectItem[] = [
+  {
+    slug: 'south-cotabato-one-health-information-system',
+    name: 'South Cotabato One Health Information System',
+    shortTitle: 'SCOHIS (One Health)',
+    tagline: 'Enterprise provincial health information platform supporting clinical and supply workflows.',
+    shortDescription:
+      'Unified provincial health information system covering patient registration, ER triage, referral routing, central supply, and inventory operations with API-ready interoperability.',
+    category: 'Enterprise Systems',
+    categories: ['Enterprise Systems', 'Web Applications'],
+    status: 'Production Deployment',
+    featured: true,
+    confidentialityNote:
+      'Presented at an architectural and functional level to respect government healthcare confidentiality. No patient records, private endpoints, or internal credentials are disclosed.',
+    technologies: ['C#', 'ASP.NET Core', 'ASP.NET MVC', 'SQL Server', 'REST APIs', 'Crystal Reports', 'JavaScript'],
+    visualAccent: 'cyan',
+    caseStudy: {
+      overview:
+        'An enterprise health information system built for the Provincial Capitol of South Cotabato to unify clinical intake, patient registry, inter-facility referrals, and central supply inventory workflows across participating health facilities.',
+      context:
+        'Public health facilities manage interconnected workflows spanning patient intake, emergency triage, inter-facility referrals, and supply distribution. Coordinating these processes consistently across units requires structured data models, reliable reporting, and standards-aligned interoperability.',
+      objectives: [
+        'Support core clinical intake, triage, patient registry, and facility referral workflows in a unified system.',
+        'Provide structured central supply and inventory workflows with clear auditability across stock requests, adjustments, and transfers.',
+        'Evolve system architecture toward API-ready interoperability aligned with national Universal Health Care (UHC) and UP Manila SILab health information exchange standards.',
+      ],
+      role: 'Computer Programmer (Job Order Employment, October 2024 – Present)',
+      contributions: [
+        'Contributed to backend and full-stack modules across Central Supply, Request Slip, Stock Adjustment, Inventory Transfer, and Inventory Reports.',
+        'Worked on clinical and patient-routing workflows including ER Triage, Patient Registration, Patient Registry, Referral and patient routing, and facility/department transfer workflows.',
+        'Designed and refined SQL Server tables, queries, stored procedures, and Crystal Reports outputs for operational visibility.',
+        'Participated in UP Manila Standards and Interoperability Lab (SILab) orientations to align data structures and API contracts with national UHC frameworks.',
+      ],
+      architecture:
+        'Modular .NET web and service architecture backed by Microsoft SQL Server, separating clinical, registry, referral, and supply domains with REST API integration boundaries for inter-facility communication and evolving health information exchange.',
+      keyFeatures: [
+        'Central Supply & Request Slip processing',
+        'Stock Adjustment, Inventory Transfer & Inventory Reports',
+        'ER Triage & Patient Registration',
+        'Patient Registry & Inter-facility Referral Routing',
+        'Facility & Department Transfer workflows',
+        'API-ready interoperability aligned with UHC / SILab standards',
+      ],
+      challenges: [
+        'Coordinating interconnected clinical and inventory workflows across multiple facility departments without disrupting daily operations.',
+        'Maintaining strict relational data integrity across stock movements, adjustments, and patient routing records.',
+        'Preparing legacy and active modules for standards-based health information exchange.',
+      ],
+      engineeringDecisions: [
+        'Structured modules by operational domain (supply, intake, registry, referrals) so enhancements remain isolated and maintainable.',
+        'Used normalized SQL Server schemas and explicit transaction boundaries for inventory adjustments and transfers.',
+        'Aligned API integration contracts incrementally with national UHC interoperability guidance.',
+      ],
+      outcome:
+        'Actively deployed in provincial health operations, supporting standardized registration, triage, referral routing, and central supply workflows while progressing toward broader API-ready health information exchange.',
+      visualCaption:
+        'Abstract module map representing clinical intake, patient registry, referral routing, and central supply domains.',
+    },
+  },
+  {
+    slug: 'eulap-enterprise-erp',
+    name: 'Eulap Enterprise ERP',
+    shortTitle: 'Eulap ERP',
+    tagline: 'Multi-tenant enterprise resource planning suite across accounting, logistics, HR, and education.',
+    shortDescription:
+      'Web-based ERP platform integrating Financial Accounting, Trucking & Inventory Management, HRIS, School Management, and Loan Management modules.',
+    category: 'Enterprise Systems',
+    categories: ['Enterprise Systems', 'Web Applications'],
+    status: 'Enterprise SaaS',
+    featured: true,
+    confidentialityNote:
+      'Client names and proprietary business figures are omitted to respect organizational confidentiality.',
+    technologies: ['Java', 'Spring Boot', 'Hibernate / JPA', 'JSP', 'MySQL', 'JasperReports', 'JavaScript', 'Bootstrap'],
+    visualAccent: 'blue',
+    caseStudy: {
+      overview:
+        'A multi-tenant enterprise resource planning web platform developed at Eulap to manage core business operations across multiple industries, including finance, logistics, human resources, and academic institutions.',
+      context:
+        'Mid-to-large organizations often operate across disconnected spreadsheets and standalone tools for accounting, inventory, fleet logistics, and HR. A unified ERP suite centralizes transactions, approvals, and statutory reporting.',
+      objectives: [
+        'Deliver maintainable web modules tailored to accounting, logistics, HRIS, school management, and loan processing workflows.',
+        'Maintain reliable relational data integrity across high-volume transactional MySQL databases.',
+        'Provide structured printable and exportable operational reports through JasperReports.',
+      ],
+      role: 'Computer Programmer II (September 2021 – September 2024)',
+      contributions: [
+        'Developed and maintained full-stack ERP features using Java, Spring Boot, Hibernate / JPA, JSP, JavaScript, and Bootstrap.',
+        'Contributed to Financial Accounting, Trucking & Inventory Management, HRIS, School Management Systems, and Loan Management modules.',
+        'Tuned MySQL queries and maintained relational schemas to keep transactional modules responsive.',
+        'Built and updated JasperReports templates for operational and financial reporting, and collaborated in Agile sprints and code reviews.',
+      ],
+      architecture:
+        'Layered Java and Spring web application architecture using Hibernate / JPA for ORM persistence against MySQL, server-rendered JSP views with Bootstrap/JavaScript interactivity, and JasperReports for document generation.',
+      keyFeatures: [
+        'Financial Accounting workflows and structured reporting',
+        'Trucking & Inventory Management modules',
+        'Human Resource Information System (HRIS)',
+        'School Management System portals',
+        'Loan Management processing workflows',
+        'Automated JasperReports output generation',
+      ],
+      challenges: [
+        'Supporting diverse business rules across multiple industry verticals within a shared ERP codebase.',
+        'Ensuring transactional consistency and acceptable query performance on large relational datasets.',
+      ],
+      engineeringDecisions: [
+        'Followed layered service/repository patterns in Spring and Hibernate to keep domain logic testable and reusable across modules.',
+        'Applied targeted MySQL indexing and query optimization for reporting and ledger views.',
+      ],
+      outcome:
+        'Supported multi-year production ERP delivery across multiple client verticals during a three-year engineering tenure at Eulap.',
+      visualCaption:
+        'Abstract architectural diagram of multi-module ERP services sharing a relational MySQL persistence layer.',
+    },
+  },
+  {
+    slug: 'fairtrack-mobile',
+    name: 'FairTrack Mobile',
+    shortTitle: 'FairTrack Mobile',
+    tagline: 'Mobile companion application synchronizing field workflows with an existing web platform.',
+    shortDescription:
+      'Mobile application implementation designed for API integration, local data handling, and reliable synchronization with an existing web system.',
+    category: 'Mobile Applications',
+    categories: ['Mobile Applications'],
+    status: 'Case Study Pending Details',
+    featured: true,
+    verificationNote:
+      'Content placeholder: Additional verified details (exact mobile framework, target platform scope, deployment status, and specific synchronization features) are awaiting confirmation from John Kyle before publication.',
+    technologies: ['Mobile Engineering', 'REST APIs', 'Local Data Handling', 'Web-Mobile Sync'],
+    visualAccent: 'teal',
+    caseStudy: {
+      overview:
+        'FairTrack Mobile is a mobile application implementation built to extend and synchronize with an existing web system, bringing operational workflows to mobile devices with structured API communication and local data handling.',
+      context:
+        'Users operating outside a desktop environment need dependable mobile access to records and workflows managed in a central web application, including resilient synchronization when connectivity varies.',
+      objectives: [
+        'Integrate a mobile client cleanly with an existing web platform via structured REST APIs.',
+        'Handle local device data reliably to support smooth mobile workflows.',
+        'Maintain consistent state synchronization between mobile records and the central web backend.',
+      ],
+      role: 'Software Engineer (Mobile & API Integration)',
+      contributions: [
+        'Implemented mobile application workflows integrated with the existing web system API.',
+        'Built local data handling and synchronization routines between mobile storage and backend endpoints.',
+        '[Placeholder: Add confirmed module-level contributions once verified.]',
+      ],
+      architecture:
+        'Mobile client communicating with an existing web backend over REST APIs, paired with local storage for responsive state handling and controlled synchronization.',
+      keyFeatures: [
+        'API integration with an existing web platform',
+        'Local device data handling',
+        'Bidirectional or scheduled data synchronization workflows',
+        '[Placeholder: Add confirmed end-user feature list once verified.]',
+      ],
+      challenges: [
+        'Keeping local mobile state aligned with server-side records without introducing duplicate or conflicting updates.',
+        'Working within the API contracts of an existing web platform.',
+      ],
+      engineeringDecisions: [
+        'Separated API client contracts from local persistence logic to keep synchronization predictable and easier to debug.',
+        '[Placeholder: Add confirmed framework/storage decisions once verified.]',
+      ],
+      outcome:
+        '[Placeholder: Confirmed rollout status and verified operational outcome to be added upon review.]',
+      visualCaption:
+        'Abstract sync topology illustrating mobile client state, local storage, and REST API synchronization with the web backend.',
+    },
+  },
+  {
+    slug: 'paypulse',
+    name: 'PayPulse',
+    shortTitle: 'PayPulse',
+    tagline: 'Payroll and organization management platform built for structured administrative workflows.',
+    shortDescription:
+      'Web platform focused on payroll operations and organization management with clean data modeling and maintainable web architecture.',
+    category: 'Web Applications',
+    categories: ['Web Applications', 'Enterprise Systems'],
+    status: 'Case Study Pending Details',
+    featured: true,
+    confidentialityNote:
+      'Private infrastructure, credentials, and sensitive security implementation details are intentionally excluded.',
+    verificationNote:
+      'Content placeholder: Additional verified details (confirmed production modules, stack specifics, and rollout status) are awaiting confirmation from John Kyle before publication.',
+    technologies: ['Web Application', 'Backend APIs', 'Relational Database', 'Organization & Payroll Workflows'],
+    visualAccent: 'slate',
+    caseStudy: {
+      overview:
+        'PayPulse is a payroll and organization management platform designed to organize employee records, organizational structures, and payroll workflows in a structured web application.',
+      context:
+        'Managing payroll alongside organizational records requires high accuracy, clear role boundaries, and structured record-keeping to reduce manual errors.',
+      objectives: [
+        'Centralize organization and payroll management workflows in a cohesive web interface.',
+        'Maintain clear relational models for organizational structure and payroll records.',
+        '[Placeholder: Add confirmed product objectives once verified.]',
+      ],
+      role: 'Full-Stack Software Engineer',
+      contributions: [
+        'Designed and implemented core application workflows for payroll and organization management.',
+        '[Placeholder: Add confirmed backend, frontend, and database contributions once verified.]',
+      ],
+      architecture:
+        'Modern web application separating user interface views, backend business logic, and relational data persistence for payroll and organizational entities.',
+      keyFeatures: [
+        'Organization management workflows',
+        'Payroll management structure',
+        '[Placeholder: Add confirmed feature set once verified.]',
+      ],
+      challenges: [
+        'Modeling payroll and organizational relationships cleanly while keeping workflows understandable for administrators.',
+      ],
+      engineeringDecisions: [
+        'Prioritized strict data integrity and modular domain separation for payroll-related entities.',
+        '[Placeholder: Add confirmed stack and architectural decisions once verified.]',
+      ],
+      outcome:
+        '[Placeholder: Confirmed deployment status and verified outcome to be added upon review.]',
+      visualCaption:
+        'Abstract system diagram of organization structure and payroll workflow modules.',
+    },
+  },
+  {
+    slug: 'json-kit',
+    name: 'JSON Kit',
+    shortTitle: 'JSON Kit',
+    tagline: 'Local-first, offline-ready browser studio for editing, validating, diffing, and transforming JSON.',
+    shortDescription:
+      'Zero-persistence developer toolkit featuring a multi-tab Monaco Editor, Ajv Draft 2020-12 schema validation, virtualized Tree/Table views, JSON diffing, format converters, and code generation.',
+    category: 'Developer Tools',
+    categories: ['Developer Tools', 'Web Applications', 'Personal Projects'],
+    status: 'Open Source PWA',
+    featured: true,
+    technologies: [
+      'TypeScript',
+      'React',
+      'Monaco Editor',
+      'Zustand',
+      'Tailwind CSS',
+      'Ajv',
+      'TanStack Virtual',
+      'Vite PWA',
+    ],
+    links: {
+      github: 'https://github.com/jKyle08/jk-json-studio',
+    },
+    visualAccent: 'cyan',
+    caseStudy: {
+      overview:
+        'JSON Kit (jk-json-studio) is a local-first, offline-ready progressive web application engineered for developers working with JSON payloads—combining editing, validation, exploration, diffing, conversion, and code generation with zero backend persistence.',
+      context:
+        'Many online JSON utilities upload payloads to third-party servers, struggle with large documents, or scatter common tasks (formatting, schema validation, diffing, format conversion, and type generation) across separate tools.',
+      objectives: [
+        'Run 100% client-side with a strict zero-persistence architecture (no backend or external document storage).',
+        'Support large JSON payloads smoothly through virtualized Tree and Table views.',
+        'Consolidate editing, JSON Schema validation, diffing, format conversion, and code generation in one clean workspace.',
+      ],
+      role: 'Creator & Engineer',
+      contributions: [
+        'Built a multi-tab Monaco Editor workspace supporting strict JSON and JSONC modes, split view, formatting, minification, and recursive key sorting.',
+        'Implemented virtualized Tree and Table explorers powered by TanStack Virtual with JSON Pointer and JSONPath search, filtering, and CSV export.',
+        'Engineered Side-by-Side, Unified, and Tree JSON diff modes with array matching and path-ignore options.',
+        'Integrated Ajv Draft 2020-12 JSON Schema validation, bidirectional YAML/CSV/XML converters with XXE/DOCTYPE protection, TypeScript/C#/Java code generators, and deterministic mock data generation.',
+      ],
+      architecture:
+        'Client-only React 19 and TypeScript SPA packaged as an offline-ready Vite PWA, using Zustand for workspace state, Monaco Editor for code editing, TanStack Virtual for high-row-count rendering, and Vitest + Playwright for verification.',
+      keyFeatures: [
+        'Multi-tab Monaco Editor with JSON / JSONC, formatting, minification, and key sorting',
+        'Virtualized Tree View and Table View with JSONPath / JSON Pointer search',
+        'Side-by-Side, Unified, and Tree JSON Diff engine',
+        'Ajv Draft 2020-12 JSON Schema Validator',
+        'Bidirectional JSON ↔ YAML / CSV / XML converters',
+        'Code Generator for TypeScript, C#, and Java + schema-driven mock data generator',
+        'Offline-ready PWA with zero backend data storage',
+      ],
+      challenges: [
+        'Keeping Tree and Table inspection responsive on large, deeply nested JSON documents.',
+        'Supporting non-destructive editing and safe parsing when converting XML or malformed payloads.',
+      ],
+      engineeringDecisions: [
+        'Adopted TanStack Virtual for lazy tree/table rendering instead of naive DOM expansion.',
+        'Enforced strict local-first execution with no backend persistence so sensitive payloads never leave the browser.',
+        'Added XXE/DOCTYPE safeguards in XML conversion and automated test coverage with Vitest and Playwright.',
+      ],
+      outcome:
+        'Published as an open-source, offline-ready developer toolkit on GitHub (`jKyle08/jk-json-studio`).',
+      visualCaption:
+        'Abstract representation of JSON Kit workspace: Monaco editor, virtualized tree explorer, diff engine, and schema validator.',
+    },
+  },
+  {
+    slug: 'amortiflow',
+    name: 'AmortiFlow',
+    shortTitle: 'AmortiFlow',
+    tagline: 'Loan amortization and prepayment simulation web application with schedule analytics.',
+    shortDescription:
+      'Interactive financial simulation tool for modeling loan amortization schedules, multi-tier extra principal strategies, lump-sum prepayments, and interest savings.',
+    category: 'Personal Projects',
+    categories: ['Personal Projects', 'Web Applications'],
+    status: 'Open Source Web App',
+    featured: true,
+    technologies: ['JavaScript', 'HTML', 'CSS', 'Financial Modeling', 'Chart.js', 'CSV / PDF Export'],
+    links: {
+      github: 'https://github.com/jKyle08/amortiflow',
+      live: 'https://jkyle08.github.io/amortiflow/',
+    },
+    visualAccent: 'blue',
+    caseStudy: {
+      overview:
+        'AmortiFlow is an open-source web application built to model loan repayment schedules and compare how recurring extra principal payments, annual bonuses, repricing cycles, and lump-sum prepayments impact total interest and payoff timelines.',
+      context:
+        'Standard loan calculators only show a static monthly payment. Borrowers evaluating prepayment strategies need a clear way to simulate recurring extra payments, annual lump sums, and multi-year repricing scenarios.',
+      objectives: [
+        'Provide accurate, transparent amortization schedule calculations in the browser.',
+        'Support multi-tier extra principal inputs (monthly, 13th-month annual, and custom lump-sum schedules).',
+        'Visualize principal vs. interest progression and allow exporting schedules for offline review.',
+      ],
+      role: 'Creator & Engineer',
+      contributions: [
+        'Implemented the amortization and compound interest calculation engine in ES6+ JavaScript.',
+        'Built interactive controls for multi-tier extra principal allocations, repricing cycles, and scheduled lump-sum payments.',
+        'Added interactive principal-vs-interest visualizations and JSON/CSV/print-ready export capabilities.',
+      ],
+      architecture:
+        'Lightweight client-side web application using modular ES6+ JavaScript for financial state computation, interactive chart visualization, and client-side schedule serialization/export.',
+      keyFeatures: [
+        'Multi-tier extra principal simulator (monthly, annual 13th-month, periodic repricing)',
+        'Custom scheduled lump-sum payment simulation',
+        'Dynamic interest savings and payoff horizon forecasting',
+        'Interactive amortization breakdown table and visual charts',
+        'JSON state serialization, CSV export, and print-ready summary view',
+      ],
+      challenges: [
+        'Ensuring consistent rounding and accurate schedule recalculation across combined recurring and one-time prepayments.',
+      ],
+      engineeringDecisions: [
+        'Kept the calculation engine pure and deterministic in client-side JavaScript so scenario updates recalibrate instantaneously without server latency.',
+      ],
+      outcome:
+        'Published as an open-source web application with a live deployment on GitHub Pages (`jkyle08.github.io/amortiflow`).',
+      visualCaption:
+        'Abstract curve illustrating accelerated loan payoff and interest reduction under extra-principal scenarios.',
+    },
+  },
+];
+
+export function getProjectBySlug(slug: string): ProjectItem | undefined {
+  return projectsData.find((p) => p.slug === slug);
+}
