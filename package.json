@@ -1,12 +1,35 @@
 {
-  "name": "jk-portfolio",
-  "version": "2.0.0",
-  "description": "John Kyle O. Lastimosa - Executive Futuristic Portfolio",
+  "name": "jko-tech-portfolio",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "JKO Tech — John Kyle O. Lastimosa | Software Engineer Portfolio & JK AI Assistant",
   "scripts": {
-    "build": "node build.js",
-    "start": "node build.js"
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview"
   },
-  "keywords": [],
-  "author": "John Kyle Lastimosa",
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.4.7",
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.2.0",
+    "tailwind-merge": "^3.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/node": "^22.13.5",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  },
+  "author": "John Kyle O. Lastimosa",
   "license": "ISC"
 }
