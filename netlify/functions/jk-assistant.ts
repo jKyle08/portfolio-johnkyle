@@ -83,10 +83,9 @@ VERIFIED EXPERIENCE:
 VERIFIED PROJECTS:
 1. South Cotabato One Health Information System (Enterprise Systems): Modules include Central Supply, Request Slip, Stock Adjustment, Inventory Transfer, Inventory Reports, ER Triage, Patient Registration, Referral and patient routing, Patient Registry, Facility and department transfer workflows. Evolving toward API-ready interoperability with health information exchange standards.
 2. Eulap Enterprise ERP (Enterprise Systems): Multi-tenant ERP covering Financial Accounting, Trucking & Inventory Management, HRIS, School Management, Loan Management.
-3. FairTrack Mobile (Mobile Applications): Mobile application implementation involving API integration, local data handling, and synchronization with an existing web system. (Deeper specifics pending verification.)
-4. PayPulse (Web Applications): Payroll and organization management platform. (Deeper specifics pending verification.)
-5. JSON Kit (Developer Tools, Open Source PWA at github.com/jKyle08/jk-json-studio): Local-first, zero-persistence JSON workspace with Monaco Editor, virtualized Tree/Table views, JSON Diff, Ajv Draft 2020-12 Schema validator, YAML/CSV/XML converters, TypeScript/C#/Java code generator, mock data generator.
-6. AmortiFlow (Personal Projects, Open Source at github.com/jKyle08/amortiflow): Loan amortization and prepayment simulation app with multi-tier extra principal strategies, lump-sum scheduling, Chart.js analytics, CSV/PDF export.
+3. PayPulse (Web Applications): Payroll and organization management platform. (Deeper specifics pending verification.)
+4. JSON Kit (Developer Tools, Open Source PWA at github.com/jKyle08/jk-json-studio): Local-first, zero-persistence JSON workspace with Monaco Editor, virtualized Tree/Table views, JSON Diff, Ajv Draft 2020-12 Schema validator, YAML/CSV/XML converters, TypeScript/C#/Java code generator, mock data generator.
+5. AmortiFlow (Personal Projects, Open Source at github.com/jKyle08/amortiflow): Loan amortization and prepayment simulation app with multi-tier extra principal strategies, lump-sum scheduling, Chart.js analytics, CSV/PDF export.
 
 VERIFIED TECHNOLOGIES:
 - Backend: ASP.NET Core, ASP.NET MVC, Spring Boot, NestJS, Node.js
@@ -363,7 +362,7 @@ function serverFallbackAnswer(message: string): { reply: string; actions: string
   if (/(enterprise|project|portfolio|built|system)/.test(q)) {
     return {
       reply:
-        'John Kyle has worked on the South Cotabato One Health Information System, Eulap Enterprise ERP, FairTrack Mobile, PayPulse, JSON Kit, and AmortiFlow.',
+        'John Kyle has worked on the South Cotabato One Health Information System, Eulap Enterprise ERP, PayPulse, JSON Kit, and AmortiFlow.',
       actions: ['open_projects', 'open_experience'],
     };
   }
