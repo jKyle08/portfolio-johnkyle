@@ -125,59 +125,6 @@ export const projectsData: ProjectItem[] = [
     },
   },
   {
-    slug: 'fairtrack-mobile',
-    name: 'FairTrack Mobile',
-    shortTitle: 'FairTrack Mobile',
-    tagline: 'Mobile companion application synchronizing field workflows with an existing web platform.',
-    shortDescription:
-      'Mobile application implementation designed for API integration, local data handling, and reliable synchronization with an existing web system.',
-    category: 'Mobile Applications',
-    categories: ['Mobile Applications'],
-    status: 'Case Study Pending Details',
-    featured: true,
-    verificationNote:
-      'Content placeholder: Additional verified details (exact mobile framework, target platform scope, deployment status, and specific synchronization features) are awaiting confirmation from John Kyle before publication.',
-    technologies: ['Mobile Engineering', 'REST APIs', 'Local Data Handling', 'Web-Mobile Sync'],
-    visualAccent: 'teal',
-    caseStudy: {
-      overview:
-        'FairTrack Mobile is a mobile application implementation built to extend and synchronize with an existing web system, bringing operational workflows to mobile devices with structured API communication and local data handling.',
-      context:
-        'Users operating outside a desktop environment need dependable mobile access to records and workflows managed in a central web application, including resilient synchronization when connectivity varies.',
-      objectives: [
-        'Integrate a mobile client cleanly with an existing web platform via structured REST APIs.',
-        'Handle local device data reliably to support smooth mobile workflows.',
-        'Maintain consistent state synchronization between mobile records and the central web backend.',
-      ],
-      role: 'Software Engineer (Mobile & API Integration)',
-      contributions: [
-        'Implemented mobile application workflows integrated with the existing web system API.',
-        'Built local data handling and synchronization routines between mobile storage and backend endpoints.',
-        '[Placeholder: Add confirmed module-level contributions once verified.]',
-      ],
-      architecture:
-        'Mobile client communicating with an existing web backend over REST APIs, paired with local storage for responsive state handling and controlled synchronization.',
-      keyFeatures: [
-        'API integration with an existing web platform',
-        'Local device data handling',
-        'Bidirectional or scheduled data synchronization workflows',
-        '[Placeholder: Add confirmed end-user feature list once verified.]',
-      ],
-      challenges: [
-        'Keeping local mobile state aligned with server-side records without introducing duplicate or conflicting updates.',
-        'Working within the API contracts of an existing web platform.',
-      ],
-      engineeringDecisions: [
-        'Separated API client contracts from local persistence logic to keep synchronization predictable and easier to debug.',
-        '[Placeholder: Add confirmed framework/storage decisions once verified.]',
-      ],
-      outcome:
-        '[Placeholder: Confirmed rollout status and verified operational outcome to be added upon review.]',
-      visualCaption:
-        'Abstract sync topology illustrating mobile client state, local storage, and REST API synchronization with the web backend.',
-    },
-  },
-  {
     slug: 'paypulse',
     name: 'PayPulse',
     shortTitle: 'PayPulse',

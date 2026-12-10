@@ -112,7 +112,7 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
     };
   }
 
-  if (/(json kit|json-kit|json studio|amortiflow|fairtrack|paypulse)/.test(q)) {
+  if (/(json kit|json-kit|json studio|amortiflow|paypulse)/.test(q)) {
     if (q.includes('json')) {
       return {
         reply:
@@ -125,13 +125,6 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
         reply:
           'AmortiFlow is an open-source loan amortization and prepayment simulation web app built with ES6+ JavaScript, Chart.js, and CSV/PDF export. It models multi-tier extra principal strategies, lump-sum schedules, and interest savings.',
         actions: pickActions(['open_projects']),
-      };
-    }
-    if (q.includes('fairtrack')) {
-      return {
-        reply:
-          'FairTrack Mobile is a mobile application implementation involving API integration, local data handling, and synchronization with an existing web system. Detailed case-study specifics are currently marked as pending verification in the portfolio.',
-        actions: pickActions(['open_projects', 'open_contact']),
       };
     }
     return {
@@ -202,7 +195,7 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
   if (/(enterprise|project|portfolio|built|developed|systems)/.test(q)) {
     return {
       reply:
-        'John Kyle has worked on enterprise and web systems including the South Cotabato One Health Information System (enterprise healthcare), Eulap Enterprise ERP (multi-tenant business suite), FairTrack Mobile (mobile-web sync), PayPulse (payroll and organization management), plus open-source tools like JSON Kit and AmortiFlow.',
+        'John Kyle has worked on enterprise and web systems including the South Cotabato One Health Information System (enterprise healthcare), Eulap Enterprise ERP (multi-tenant business suite), PayPulse (payroll and organization management), plus open-source tools like JSON Kit and AmortiFlow.',
       actions: pickActions(['open_projects', 'open_experience']),
     };
   }
