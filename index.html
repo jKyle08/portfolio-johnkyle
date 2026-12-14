@@ -9,7 +9,7 @@
       content="JKO Tech — Personal engineering portfolio of John Kyle Lastimosa. Engineering intelligent solutions across backend systems, APIs, enterprise applications, and modern web technologies."
     />
     <meta name="author" content="John Kyle Lastimosa" />
-    <meta name="theme-color" content="#080B10" />
+    <meta name="theme-color" content="#090B0E" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -20,7 +20,7 @@
       content="Engineering intelligent solutions. Building systems that matter. Explore projects, experience, services, and talk to JK Assistant."
     />
     <meta property="og:url" content="https://johnkyle-portfolio.netlify.app/" />
-    <meta property="og:image" content="https://johnkyle-portfolio.netlify.app/images/jk.JPG" />
+    <meta property="og:image" content="https://johnkyle-portfolio.netlify.app/images/banner.jpeg" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -29,9 +29,10 @@
       name="twitter:description"
       content="Engineering intelligent solutions. Building systems that matter."
     />
-    <meta name="twitter:image" content="https://johnkyle-portfolio.netlify.app/images/jk.JPG" />
+    <meta name="twitter:image" content="https://johnkyle-portfolio.netlify.app/images/banner.jpeg" />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/images/icons/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/images/icons/favicon-64.png" />
 
     <!-- Typography: Inter, Space Grotesk, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,12 +47,7 @@
       (function () {
         try {
           var stored = localStorage.getItem('jko-theme');
-          var theme =
-            stored === 'light' || stored === 'dark'
-              ? stored
-              : window.matchMedia('(prefers-color-scheme: light)').matches
-                ? 'light'
-                : 'dark';
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
           document.documentElement.classList.remove('light', 'dark');
           document.documentElement.classList.add(theme);
           document.documentElement.setAttribute('data-theme', theme);

@@ -16,7 +16,7 @@ function getInitialTheme(): ThemeMode {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored === 'light' || stored === 'dark') return stored;
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    return 'dark';
   } catch {
     return 'dark';
   }
@@ -32,7 +32,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     root.setAttribute('data-theme', next);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', next === 'dark' ? '#080B10' : '#F5F7FA');
+      metaTheme.setAttribute('content', next === 'dark' ? '#090B0E' : '#F6F7F9');
     }
     try {
       window.localStorage.setItem(STORAGE_KEY, next);

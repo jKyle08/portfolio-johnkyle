@@ -1,23 +1,26 @@
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Navbar } from '@/components/navigation/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { CommandPalette } from '@/components/navigation/CommandPalette';
 import { ToastContainer } from '@/components/ui/ToastContainer';
+import { MOTION_EASE } from '@/components/motion/motionTokens';
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const { pathname, hash } = useLocation();
+  const prefersReduced = useReducedMotion();
 
   useEffect(() => {
     if (hash) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
+        target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
         return;
       }
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [pathname, hash]);
+  }, [pathname, hash, prefersReduced]);
 
   return (
     <div className="relative flex min-h-screen flex-col bg-[var(--bg)] text-[var(--text-primary)]">
@@ -39,9 +42,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
       />
 
       <Navbar />
-      <main id="main-content" className="flex-1">
+      <motion.main
+        id="main-content"
+        key={pathname}
+        initial={{ opacity: prefersReduced ? 1 : 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: prefersReduced ? 0 : 0.24, ease: MOTION_EASE.out }}
+        className="flex-1"
+      >
         {children}
-      </main>
+      </motion.main>
       <Footer />
 
       <CommandPalette />

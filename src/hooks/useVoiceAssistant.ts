@@ -48,12 +48,15 @@ export function useVoiceAssistant(onTranscript: (text: string) => void) {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [voiceRepliesEnabled, setVoiceRepliesEnabled] = useState(true);
   const [voiceError, setVoiceError] = useState<string | null>(null);
+  const [permissionDenied, setPermissionDenied] = useState(false);
 
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+  const activeUtteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const onTranscriptRef = useRef(onTranscript);
   onTranscriptRef.current = onTranscript;
 
   const stopSpeaking = useCallback(() => {
+    activeUtteranceRef.current = null;
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
@@ -64,16 +67,31 @@ export function useVoiceAssistant(onTranscript: (text: string) => void) {
     (text: string) => {
       if (!ttsSupported || !voiceRepliesEnabled) return;
       try {
+        activeUtteranceRef.current = null;
         window.speechSynthesis.cancel();
         const cleaned = text.replace(/[•*#`]/g, '').replace(/\n+/g, '. ');
         const utterance = new SpeechSynthesisUtterance(cleaned);
         utterance.rate = 1.02;
         utterance.pitch = 1.0;
-        utterance.onstart = () => setIsSpeaking(true);
-        utterance.onend = () => setIsSpeaking(false);
-        utterance.onerror = () => setIsSpeaking(false);
+        activeUtteranceRef.current = utterance;
+        utterance.onstart = () => {
+          if (activeUtteranceRef.current === utterance) setIsSpeaking(true);
+        };
+        utterance.onend = () => {
+          if (activeUtteranceRef.current === utterance) {
+            activeUtteranceRef.current = null;
+            setIsSpeaking(false);
+          }
+        };
+        utterance.onerror = () => {
+          if (activeUtteranceRef.current === utterance) {
+            activeUtteranceRef.current = null;
+            setIsSpeaking(false);
+          }
+        };
         window.speechSynthesis.speak(utterance);
       } catch {
+        activeUtteranceRef.current = null;
         setIsSpeaking(false);
       }
     },
@@ -81,9 +99,11 @@ export function useVoiceAssistant(onTranscript: (text: string) => void) {
   );
 
   const stopListening = useCallback(() => {
-    if (recognitionRef.current) {
+    const active = recognitionRef.current;
+    recognitionRef.current = null;
+    if (active) {
       try {
-        recognitionRef.current.stop();
+        active.stop();
       } catch {
         // Ignore stop errors
       }
@@ -98,8 +118,19 @@ export function useVoiceAssistant(onTranscript: (text: string) => void) {
       return;
     }
 
+    // Cleanly abort any prior recognition session to prevent duplicate handlers
+    if (recognitionRef.current) {
+      try {
+        recognitionRef.current.abort();
+      } catch {
+        // Ignore abort errors
+      }
+      recognitionRef.current = null;
+    }
+
     stopSpeaking();
     setVoiceError(null);
+    setPermissionDenied(false);
 
     try {
       const recognition = new Ctor();
@@ -109,10 +140,13 @@ export function useVoiceAssistant(onTranscript: (text: string) => void) {
       recognition.continuous = false;
 
       recognition.onstart = () => {
-        setIsListening(true);
+        if (recognitionRef.current === recognition) {
+          setIsListening(true);
+        }
       };
 
       recognition.onresult = (event) => {
+        if (recognitionRef.current !== recognition) return;
         const lastIdx = event.results.length - 1;
         const transcript = event.results[lastIdx]?.[0]?.transcript?.trim();
         if (transcript) {
@@ -121,8 +155,10 @@ export function useVoiceAssistant(onTranscript: (text: string) => void) {
       };
 
       recognition.onerror = (event) => {
+        if (recognitionRef.current !== recognition) return;
         if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
-          setVoiceError('Microphone permission was denied. Text chat remains fully available.');
+          setPermissionDenied(true);
+          setVoiceError('Microphone permission was denied. Enable microphone access in your browser settings, or continue with text chat.');
         } else if (event.error !== 'no-speech' && event.error !== 'aborted') {
           setVoiceError('Could not capture voice input. Please try again or type your message.');
         }
@@ -130,12 +166,16 @@ export function useVoiceAssistant(onTranscript: (text: string) => void) {
       };
 
       recognition.onend = () => {
-        setIsListening(false);
+        if (recognitionRef.current === recognition) {
+          recognitionRef.current = null;
+          setIsListening(false);
+        }
       };
 
       recognitionRef.current = recognition;
       recognition.start();
     } catch {
+      recognitionRef.current = null;
       setVoiceError('Unable to start microphone input.');
       setIsListening(false);
     }
@@ -164,7 +204,11 @@ export function useVoiceAssistant(onTranscript: (text: string) => void) {
     voiceRepliesEnabled,
     setVoiceRepliesEnabled,
     voiceError,
-    clearVoiceError: () => setVoiceError(null),
+    permissionDenied,
+    clearVoiceError: () => {
+      setVoiceError(null);
+      setPermissionDenied(false);
+    },
     startListening,
     stopListening,
     speak,

@@ -1,3 +1,4 @@
+import { MicOff, VolumeX, WifiOff, AlertTriangle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { AssistantVisualState } from '@/types/portfolio';
 
@@ -30,9 +31,22 @@ const nodeSizeMap = {
 
 export function JKOrb({ state = 'idle', size = 'md', className }: JKOrbProps) {
   const isError = state === 'error';
+  const isPermissionDenied = state === 'permission-denied';
+  const isDisconnected = state === 'disconnected';
+  const isMuted = state === 'muted';
   const isListening = state === 'listening';
   const isThinking = state === 'thinking';
   const isSpeaking = state === 'speaking';
+  const isAlert = isError || isPermissionDenied;
+  const isInactive = isDisconnected || isMuted;
+
+  const ringStroke = isError
+    ? '#f43f5e'
+    : isPermissionDenied
+      ? '#f59e0b'
+      : isInactive
+        ? 'var(--text-muted)'
+        : 'var(--accent)';
 
   return (
     <div
@@ -43,7 +57,7 @@ export function JKOrb({ state = 'idle', size = 'md', className }: JKOrbProps) {
       )}
       aria-hidden="true"
     >
-      {/* Subtle outer pulse rings for listening / speaking */}
+      {/* Subtle outer pulse rings strictly for real active listening / speaking */}
       {(isListening || isSpeaking) && (
         <>
           <span
@@ -67,9 +81,13 @@ export function JKOrb({ state = 'idle', size = 'md', className }: JKOrbProps) {
           'absolute inset-2 rounded-full blur-xl transition-opacity duration-300',
           isError
             ? 'bg-rose-500/25 opacity-90'
-            : isListening || isSpeaking
-              ? 'bg-[var(--accent)]/28 opacity-95'
-              : 'bg-[var(--accent)]/18 opacity-75'
+            : isPermissionDenied
+              ? 'bg-amber-500/25 opacity-90'
+              : isInactive
+                ? 'bg-[var(--text-muted)]/10 opacity-40'
+                : isListening || isSpeaking
+                  ? 'bg-[var(--accent)]/28 opacity-95'
+                  : 'bg-[var(--accent)]/18 opacity-75'
         )}
       />
 
@@ -78,7 +96,9 @@ export function JKOrb({ state = 'idle', size = 'md', className }: JKOrbProps) {
         viewBox="0 0 120 120"
         className={cn(
           'absolute inset-0 h-full w-full',
-          isThinking ? 'animate-orb-spin-fast' : 'animate-orb-spin'
+          isThinking
+            ? 'animate-orb-spin-fast'
+            : !isInactive && !isAlert && 'animate-orb-spin'
         )}
       >
         <circle
@@ -86,10 +106,10 @@ export function JKOrb({ state = 'idle', size = 'md', className }: JKOrbProps) {
           cy="60"
           r="56"
           fill="none"
-          stroke={isError ? '#f43f5e' : 'var(--accent)'}
-          strokeOpacity={isThinking || isListening ? '0.65' : '0.32'}
+          stroke={ringStroke}
+          strokeOpacity={isThinking || isListening ? '0.72' : isInactive ? '0.28' : '0.38'}
           strokeWidth="1.35"
-          strokeDasharray={isThinking ? '24 14' : '54 26 14 22'}
+          strokeDasharray={isThinking ? '24 14' : isInactive ? '8 10' : '54 26 14 22'}
           strokeLinecap="round"
         />
         <circle
@@ -97,8 +117,8 @@ export function JKOrb({ state = 'idle', size = 'md', className }: JKOrbProps) {
           cy="60"
           r="46"
           fill="none"
-          stroke={isError ? '#fb7185' : 'var(--accent)'}
-          strokeOpacity="0.18"
+          stroke={ringStroke}
+          strokeOpacity={isInactive ? '0.12' : '0.2'}
           strokeWidth="1"
         />
       </svg>
@@ -108,13 +128,17 @@ export function JKOrb({ state = 'idle', size = 'md', className }: JKOrbProps) {
         className={cn(
           'relative flex items-center justify-center rounded-full border transition-all duration-300',
           coreSizeMap[size],
-          !isError && 'animate-orb-breathe',
+          !isAlert && !isInactive && 'animate-orb-breathe',
           isError
-            ? 'border-rose-400/50 bg-gradient-to-br from-rose-500/30 via-rose-900/35 to-[var(--surface)]'
-            : 'border-[var(--accent-border)] bg-gradient-to-br from-[var(--accent)]/25 via-[var(--elevated)] to-[var(--surface)]'
+            ? 'border-rose-400/50 bg-gradient-to-br from-rose-500/25 via-[var(--elevated)] to-[var(--surface)]'
+            : isPermissionDenied
+              ? 'border-amber-400/50 bg-gradient-to-br from-amber-500/25 via-[var(--elevated)] to-[var(--surface)]'
+              : isInactive
+                ? 'border-[var(--border-strong)] bg-gradient-to-br from-[var(--elevated)] to-[var(--surface)]'
+                : 'border-[var(--accent-border)] bg-gradient-to-br from-[var(--accent)]/25 via-[var(--elevated)] to-[var(--surface)]'
         )}
       >
-        {/* Inner luminous node or subtle voice bars for lg/xl */}
+        {/* Inner state indicator */}
         {(size === 'lg' || size === 'xl') && (isListening || isSpeaking) ? (
           <span className="flex items-center gap-1 h-7">
             {[0, 1, 2, 3, 4].map((bar) => (
@@ -129,13 +153,27 @@ export function JKOrb({ state = 'idle', size = 'md', className }: JKOrbProps) {
               />
             ))}
           </span>
+        ) : (size === 'lg' || size === 'xl') && isPermissionDenied ? (
+          <MicOff className="h-6 w-6 text-amber-500" />
+        ) : (size === 'lg' || size === 'xl') && isDisconnected ? (
+          <WifiOff className="h-6 w-6 text-[var(--text-muted)]" />
+        ) : (size === 'lg' || size === 'xl') && isMuted ? (
+          <VolumeX className="h-6 w-6 text-[var(--text-muted)]" />
+        ) : (size === 'lg' || size === 'xl') && isError ? (
+          <AlertTriangle className="h-6 w-6 text-rose-500" />
         ) : (
           <span
             className={cn(
               'rounded-full transition-all duration-300',
               nodeSizeMap[size],
-              isError ? 'bg-rose-400' : 'bg-[var(--accent)]',
-              isThinking && 'opacity-80 scale-90'
+              isError
+                ? 'bg-rose-500'
+                : isPermissionDenied
+                  ? 'bg-amber-500'
+                  : isInactive
+                    ? 'bg-[var(--text-muted)]'
+                    : 'bg-[var(--accent)]',
+              isThinking && 'opacity-85 scale-90'
             )}
           />
         )}

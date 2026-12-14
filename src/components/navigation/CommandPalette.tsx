@@ -56,11 +56,11 @@ export function CommandPalette() {
       { id: 'resume', label: 'View Resume / CV', group: 'Navigation', keywords: 'resume cv pdf download', icon: FileText, onSelect: go('/resume') },
       {
         id: 'assistant',
-        label: 'Open JK Assistant',
+        label: 'Open JK AI Assistant',
         group: 'Actions',
         keywords: 'jk ai assistant chat voice guide',
         icon: Sparkles,
-        onSelect: go('/assistant'),
+        onSelect: go('/ai'),
       },
       {
         id: 'theme',

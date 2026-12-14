@@ -84,7 +84,15 @@ export interface MeetingType {
   topics: string[];
 }
 
-export type AssistantVisualState = 'idle' | 'listening' | 'thinking' | 'speaking' | 'error';
+export type AssistantVisualState =
+  | 'idle'
+  | 'listening'
+  | 'thinking'
+  | 'speaking'
+  | 'muted'
+  | 'error'
+  | 'permission-denied'
+  | 'disconnected';
 
 export type ValidatedActionId =
   | 'open_home'

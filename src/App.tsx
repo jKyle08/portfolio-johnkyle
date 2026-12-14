@@ -2,6 +2,8 @@ import { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from '@/hooks/useTheme';
 import { UIStateProvider } from '@/hooks/useUIState';
+import { AssistantProvider } from '@/hooks/useAssistant';
+import { MotionProvider } from '@/components/motion/MotionPrimitives';
 import { Layout } from '@/components/layout/Layout';
 import { HomePage } from '@/pages/HomePage';
 
@@ -51,27 +53,32 @@ function RouteFallback() {
 export function App() {
   return (
     <ThemeProvider>
-      <UIStateProvider>
-        <BrowserRouter>
-          <Layout>
-            <Suspense fallback={<RouteFallback />}>
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/experience" element={<ExperiencePage />} />
-                <Route path="/projects" element={<ProjectsPage />} />
-                <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-                <Route path="/services" element={<ServicesPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/book" element={<BookPage />} />
-                <Route path="/resume" element={<ResumePage />} />
-                <Route path="/assistant" element={<AssistantPage />} />
-                <Route path="*" element={<NotFoundPage />} />
-              </Routes>
-            </Suspense>
-          </Layout>
-        </BrowserRouter>
-      </UIStateProvider>
+      <MotionProvider>
+        <UIStateProvider>
+          <AssistantProvider>
+            <BrowserRouter>
+              <Layout>
+                <Suspense fallback={<RouteFallback />}>
+                  <Routes>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/about" element={<AboutPage />} />
+                    <Route path="/experience" element={<ExperiencePage />} />
+                    <Route path="/projects" element={<ProjectsPage />} />
+                    <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+                    <Route path="/services" element={<ServicesPage />} />
+                    <Route path="/contact" element={<ContactPage />} />
+                    <Route path="/book" element={<BookPage />} />
+                    <Route path="/resume" element={<ResumePage />} />
+                    <Route path="/ai" element={<AssistantPage />} />
+                    <Route path="/assistant" element={<AssistantPage />} />
+                    <Route path="*" element={<NotFoundPage />} />
+                  </Routes>
+                </Suspense>
+              </Layout>
+            </BrowserRouter>
+          </AssistantProvider>
+        </UIStateProvider>
+      </MotionProvider>
     </ThemeProvider>
   );
 }

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   Menu,
   X,
@@ -11,7 +12,9 @@ import {
 } from 'lucide-react';
 import { useTheme } from '@/hooks/useTheme';
 import { useUIState } from '@/hooks/useUIState';
+import { profileData } from '@/data/profile';
 import { buttonClasses } from '@/components/ui/Button';
+import { MOTION_EASE, MOTION_DURATION } from '@/components/motion/motionTokens';
 import { cn } from '@/lib/utils';
 
 const NAV_ITEMS = [
@@ -26,9 +29,12 @@ const NAV_ITEMS = [
 export function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const { openCommandPalette } = useUIState();
+  const prefersReduced = useReducedMotion();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+
+  const isAiRoute = location.pathname === '/ai' || location.pathname === '/assistant';
 
   useEffect(() => {
     setMobileOpen(false);
@@ -50,23 +56,38 @@ export function Navbar() {
   }, []);
 
   return (
-    <header
+    <motion.header
+      initial={{ opacity: prefersReduced ? 1 : 0, y: prefersReduced ? 0 : -8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: MOTION_DURATION.standard, ease: MOTION_EASE.out }}
       className={cn(
         'sticky top-0 z-40 w-full transition-all duration-200',
         scrolled
-          ? 'jko-glass border-b border-[var(--border-subtle)]'
+          ? 'jko-glass border-b border-[var(--border-subtle)] shadow-[var(--shadow-card)]'
           : 'bg-[var(--bg)]/80 backdrop-blur-md border-b border-transparent'
       )}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div
+        className={cn(
+          'mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8 transition-all duration-200',
+          scrolled ? 'h-14' : 'h-16'
+        )}
+      >
         {/* Brand */}
         <Link
           to="/"
           className="group flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-lg"
           aria-label="JKO Tech Home"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--accent-border)] bg-[var(--nested)] font-mono text-xs font-semibold tracking-wider text-[var(--text-primary)] group-hover:border-[var(--accent)] transition-colors">
-            JKO
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--accent-border)] bg-[var(--nested)] p-1.5 group-hover:border-[var(--accent)] transition-colors">
+            <img
+              src={profileData.monogramUrl}
+              alt="JKO Tech logo"
+              className={cn(
+                'h-full w-full object-contain transition-transform duration-200 group-hover:scale-105',
+                theme === 'dark' && 'invert'
+              )}
+            />
           </span>
           <div className="flex flex-col leading-none">
             <span className="font-display text-sm font-semibold tracking-tight text-[var(--text-primary)]">
@@ -78,7 +99,7 @@ export function Navbar() {
           </div>
         </Link>
 
-        {/* Desktop Navigation */}
+        {/* Desktop Navigation with Smooth Active Pill */}
         <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1">
           {NAV_ITEMS.map((item) => (
             <NavLink
@@ -87,14 +108,25 @@ export function Navbar() {
               end={item.to === '/'}
               className={({ isActive }) =>
                 cn(
-                  'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
+                  'relative rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
                   isActive
-                    ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--elevated)]/60'
+                    ? 'text-[var(--accent)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 )
               }
             >
-              {item.label}
+              {({ isActive }) => (
+                <>
+                  {isActive && (
+                    <motion.span
+                      layoutId="jko-nav-active-pill"
+                      transition={prefersReduced ? { duration: 0 } : MOTION_EASE.spring}
+                      className="absolute inset-0 -z-10 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)]"
+                    />
+                  )}
+                  <span className="relative">{item.label}</span>
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
@@ -112,30 +144,39 @@ export function Navbar() {
             <kbd className="font-mono text-[11px] text-[var(--text-muted)]">Ctrl K</kbd>
           </button>
 
-          <NavLink
-            to="/assistant"
-            aria-label="Open JK Assistant"
-            className={({ isActive }) =>
-              cn(
-                'inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 text-xs font-medium transition-colors',
-                isActive
-                  ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]'
-                  : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-fg)]'
-              )
-            }
+          <Link
+            to="/ai"
+            aria-label="Open JK AI Assistant"
+            className={cn(
+              'inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 text-xs font-medium transition-colors',
+              isAiRoute
+                ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]'
+                : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-fg)]'
+            )}
           >
             <Sparkles className="h-3.5 w-3.5" />
-            <span>JK</span>
-          </NavLink>
+            <span>JK AI</span>
+          </Link>
 
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--nested)] text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            className="relative inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--nested)] text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
           >
-            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={theme}
+                initial={{ opacity: 0, rotate: prefersReduced ? 0 : -45, scale: 0.75 }}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={{ opacity: 0, rotate: prefersReduced ? 0 : 45, scale: 0.75 }}
+                transition={{ duration: prefersReduced ? 0 : 0.18, ease: MOTION_EASE.out }}
+                className="inline-flex items-center justify-center"
+              >
+                {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              </motion.span>
+            </AnimatePresence>
           </button>
 
           <Link
@@ -159,56 +200,66 @@ export function Navbar() {
       </div>
 
       {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <div className="lg:hidden border-t border-[var(--border-subtle)] bg-[var(--surface)] px-4 py-4 shadow-[var(--shadow-elevated)]">
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                className={({ isActive }) =>
-                  cn(
-                    'rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-                    isActive
-                      ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--nested)]'
-                  )
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: prefersReduced ? 0 : 0.22, ease: MOTION_EASE.out }}
+            className="lg:hidden overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--surface)] shadow-[var(--shadow-elevated)]"
+          >
+            <div className="px-4 py-4">
+              <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+                {NAV_ITEMS.map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.to === '/'}
+                    className={({ isActive }) =>
+                      cn(
+                        'rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+                        isActive
+                          ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--nested)]'
+                      )
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
+                ))}
+              </nav>
 
-          <div className="mt-4 pt-4 border-t border-[var(--border-subtle)] flex flex-col gap-2">
-            <Link to="/book" className={cn(buttonClasses('primary', 'md'), 'w-full')}>
-              <Calendar className="h-4 w-4" />
-              Book a Consultation
-            </Link>
-            <div className="grid grid-cols-2 gap-2">
-              <Link
-                to="/assistant"
-                className={cn(buttonClasses('outline', 'sm'), 'w-full')}
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                Talk to JK
-              </Link>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  openCommandPalette();
-                }}
-                className={cn(buttonClasses('secondary', 'sm'), 'w-full')}
-              >
-                <Search className="h-3.5 w-3.5" />
-                Quick Search
-              </button>
+              <div className="mt-4 pt-4 border-t border-[var(--border-subtle)] flex flex-col gap-2">
+                <Link to="/book" className={cn(buttonClasses('primary', 'md'), 'w-full')}>
+                  <Calendar className="h-4 w-4" />
+                  Book a Consultation
+                </Link>
+                <div className="grid grid-cols-2 gap-2">
+                  <Link
+                    to="/ai"
+                    className={cn(buttonClasses('outline', 'sm'), 'w-full')}
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    Talk to JK
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      openCommandPalette();
+                    }}
+                    className={cn(buttonClasses('secondary', 'sm'), 'w-full')}
+                  >
+                    <Search className="h-3.5 w-3.5" />
+                    Quick Search
+                  </button>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
-    </header>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 }

@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ExternalLink, Github, Layers, Smartphone, Terminal, ShieldCheck } from 'lucide-react';
 import type { ProjectItem } from '@/types/portfolio';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
+import { MOTION_EASE, MOTION_DURATION, MOTION_VIEWPORT } from '@/components/motion/motionTokens';
 
 function ProjectAbstractVisual({ project }: { project: ProjectItem }) {
+  const prefersReduced = useReducedMotion();
   const Icon =
     project.category === 'Mobile Applications'
       ? Smartphone
@@ -16,42 +19,50 @@ function ProjectAbstractVisual({ project }: { project: ProjectItem }) {
 
   return (
     <div className="relative h-36 w-full overflow-hidden rounded-t-xl border-b border-[var(--border-subtle)] bg-[var(--nested)]">
-      {/* Architectural schematic lines */}
-      <svg
-        viewBox="0 0 400 160"
-        preserveAspectRatio="none"
-        className="absolute inset-0 h-full w-full opacity-55"
-        aria-hidden="true"
+      {/* Masked reveal & subtle hover zoom */}
+      <motion.div
+        initial={prefersReduced ? false : { clipPath: 'inset(0 0 100% 0)', opacity: 0.4 }}
+        whileInView={{ clipPath: 'inset(0 0 0% 0)', opacity: 1 }}
+        viewport={MOTION_VIEWPORT}
+        transition={{ duration: MOTION_DURATION.section, ease: MOTION_EASE.out }}
+        className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-[1.04]"
       >
-        <defs>
-          <linearGradient id={`grad-${project.slug}`} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.02" />
-          </linearGradient>
-        </defs>
-        <rect width="400" height="160" fill={`url(#grad-${project.slug})`} />
-        <path
-          d="M0 120 L90 120 L130 80 L250 80 L290 45 L400 45"
-          fill="none"
-          stroke="var(--accent)"
-          strokeOpacity="0.32"
-          strokeWidth="1.25"
-        />
-        <path
-          d="M0 140 L140 140 L180 105 L310 105 L350 75 L400 75"
-          fill="none"
-          stroke="var(--accent)"
-          strokeOpacity="0.18"
-          strokeWidth="1"
-        />
-        <circle cx="130" cy="80" r="3.5" fill="var(--accent)" fillOpacity="0.7" />
-        <circle cx="290" cy="45" r="3.5" fill="var(--accent)" fillOpacity="0.7" />
-        <circle cx="180" cy="105" r="2.5" fill="var(--accent)" fillOpacity="0.45" />
-      </svg>
+        <svg
+          viewBox="0 0 400 160"
+          preserveAspectRatio="none"
+          className="absolute inset-0 h-full w-full opacity-60"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id={`grad-${project.slug}`} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="var(--accent)" stopOpacity="0.02" />
+            </linearGradient>
+          </defs>
+          <rect width="400" height="160" fill={`url(#grad-${project.slug})`} />
+          <path
+            d="M0 120 L90 120 L130 80 L250 80 L290 45 L400 45"
+            fill="none"
+            stroke="var(--accent)"
+            strokeOpacity="0.34"
+            strokeWidth="1.25"
+          />
+          <path
+            d="M0 140 L140 140 L180 105 L310 105 L350 75 L400 75"
+            fill="none"
+            stroke="var(--accent)"
+            strokeOpacity="0.18"
+            strokeWidth="1"
+          />
+          <circle cx="130" cy="80" r="3.5" fill="var(--accent)" fillOpacity="0.72" />
+          <circle cx="290" cy="45" r="3.5" fill="var(--accent)" fillOpacity="0.72" />
+          <circle cx="180" cy="105" r="2.5" fill="var(--accent)" fillOpacity="0.45" />
+        </svg>
+      </motion.div>
 
       <div className="relative flex h-full flex-col justify-between p-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--accent-border)] bg-[var(--surface)]/90 text-[var(--accent)]">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--accent-border)] bg-[var(--surface)]/90 text-[var(--accent)] transition-transform duration-300 group-hover:scale-105">
             <Icon className="h-4 w-4" />
           </span>
           <Badge variant="status" className="text-[11px]">
@@ -68,7 +79,10 @@ function ProjectAbstractVisual({ project }: { project: ProjectItem }) {
 
 export function ProjectCard({ project }: { project: ProjectItem }) {
   return (
-    <Card hoverable className="group flex h-full flex-col overflow-hidden">
+    <Card
+      hoverable
+      className="group flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-elevated)]"
+    >
       <ProjectAbstractVisual project={project} />
 
       <div className="flex flex-1 flex-col p-5">
@@ -101,7 +115,7 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
             className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors"
           >
             View Case Study
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
 
           <div className="flex items-center gap-2">

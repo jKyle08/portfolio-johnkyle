@@ -18,6 +18,11 @@ export const profileData = {
   githubHandle: 'jKyle08',
   portfolioUrl: 'https://johnkyle-portfolio.netlify.app',
   photoUrl: '/images/jk.JPG',
+  logoDarkUrl: '/images/logos/jk-logo-primary.webp',
+  logoLightUrl: '/images/logos/jk-logo-primary-light.webp',
+  monogramUrl: '/images/icons/jk-monogram.webp',
+  faviconUrl: '/images/icons/favicon-64.png',
+  bannerUrl: '/images/banner.jpeg',
   resumePdfUrl: '/files/john-kyle-lastimosa-resume.pdf',
   availabilityNote: 'Open to technical discussions, consulting inquiries, and engineering collaborations',
   education: {

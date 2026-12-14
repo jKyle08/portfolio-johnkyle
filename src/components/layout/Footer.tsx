@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { Github, Linkedin, Mail, Sparkles, ArrowUpRight } from 'lucide-react';
 import { profileData } from '@/data/profile';
+import { useTheme } from '@/hooks/useTheme';
 
 export function Footer() {
+  const { theme } = useTheme();
   const year = new Date().getFullYear();
 
   return (
@@ -11,14 +13,13 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-3">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--accent-border)] bg-[var(--nested)] font-mono text-xs font-semibold text-[var(--text-primary)]">
-                JKO
-              </span>
-              <span className="font-display text-base font-semibold text-[var(--text-primary)]">
-                JKO <span className="text-[var(--accent)]">Tech</span>
-              </span>
-            </div>
+            <Link to="/" className="inline-flex items-center gap-3 group" aria-label="JKO Tech Home">
+              <img
+                src={theme === 'dark' ? profileData.logoDarkUrl : profileData.logoLightUrl}
+                alt="JKO Tech"
+                className="h-14 w-auto object-contain transition-opacity group-hover:opacity-90"
+              />
+            </Link>
             <p className="text-sm leading-relaxed text-[var(--text-secondary)] max-w-sm">
               {profileData.positioning}
             </p>
@@ -103,7 +104,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/assistant"
+                  to="/ai"
                   className="inline-flex items-center gap-1.5 text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
