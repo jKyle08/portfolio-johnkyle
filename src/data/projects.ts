@@ -298,6 +298,60 @@ export const projectsData: ProjectItem[] = [
         'Abstract curve illustrating accelerated loan payoff and interest reduction under extra-principal scenarios.',
     },
   },
+  {
+    slug: 'jk-collection',
+    name: 'JK Collection',
+    shortTitle: 'JK Collection',
+    tagline: 'Contemporary streetwear & merchandise showcase website with editorial lookbooks and curated collections.',
+    shortDescription:
+      'Sample merchandise and contemporary streetwear website featuring heavyweight architectural silhouettes, curated apparel collections, editorial lookbooks, and adaptive light/dark theming.',
+    category: 'Web Applications',
+    categories: ['Web Applications', 'Personal Projects'],
+    status: 'Live Sample Website',
+    featured: true,
+    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Responsive Design', 'Netlify'],
+    links: {
+      live: 'https://jk-collection-starter.netlify.app/',
+    },
+    visualAccent: 'teal',
+    caseStudy: {
+      overview:
+        'JK Collection ("Wear Your Identity.") is a sample merchandise and contemporary streetwear website built to showcase curated apparel collections, heavyweight architectural silhouettes, and editorial lookbooks with a clean, brand-forward web experience.',
+      context:
+        'Apparel and merchandise brands rely on visually distinctive, fast-loading storefronts to present seasonal drops, editorial lookbooks, and product identity cleanly across desktop and mobile devices.',
+      objectives: [
+        'Deliver a polished sample merchandise website tailored for streetwear and apparel branding.',
+        'Provide crisp visual hierarchy with preloaded hero imagery and responsive layouts across screen sizes.',
+        'Support seamless dark and light theme switching with system preference detection and zero theme flicker.',
+      ],
+      role: 'Creator & Engineer',
+      contributions: [
+        'Designed and developed the streetwear showcase interface with bold display typography and editorial collection layouts.',
+        'Implemented flicker-free dark and light mode initialization with local preference persistence and OS theme fallback.',
+        'Optimized hero campaign assets with WebP preloading, configured Open Graph social metadata, and deployed the site on Netlify.',
+      ],
+      architecture:
+        'Client-side React and TypeScript SPA bundled with Vite and styled with Tailwind CSS, paired with an inline pre-paint theme resolver and deployed as a static web application on Netlify.',
+      keyFeatures: [
+        'Contemporary streetwear & merchandise storefront showcase',
+        'Curated apparel collections and editorial lookbooks',
+        'Flicker-free dark and light theme switching with preference persistence',
+        'Preloaded WebP hero imagery and responsive mobile-first layout',
+        'Open Graph and Twitter Card social preview metadata',
+      ],
+      challenges: [
+        'Balancing bold editorial storefront aesthetics with fast initial load performance and consistent contrast across both light and dark modes.',
+      ],
+      engineeringDecisions: [
+        'Added a lightweight inline theme script prior to hydration to apply the user or system theme immediately on first paint.',
+        'Used Vite production bundling with preloaded WebP hero media on Netlify for responsive browsing.',
+      ],
+      outcome:
+        'Deployed live on Netlify (`jk-collection-starter.netlify.app`) as a sample merchandise and contemporary streetwear website.',
+      visualCaption:
+        'Abstract editorial layout representing curated streetwear collections, lookbooks, and merchandise storefront presentation.',
+    },
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {
