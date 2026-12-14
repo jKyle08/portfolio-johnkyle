@@ -112,7 +112,7 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
     };
   }
 
-  if (/(json kit|json-kit|json studio|amortiflow|paypulse)/.test(q)) {
+  if (/(json kit|json-kit|json studio|amortiflow|paypulse|jk collection|jk-collection|merch|streetwear)/.test(q)) {
     if (q.includes('json')) {
       return {
         reply:
@@ -124,6 +124,13 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
       return {
         reply:
           'AmortiFlow is an open-source loan amortization and prepayment simulation web app built with ES6+ JavaScript, Chart.js, and CSV/PDF export. It models multi-tier extra principal strategies, lump-sum schedules, and interest savings.',
+        actions: pickActions(['open_projects']),
+      };
+    }
+    if (/(jk collection|jk-collection|merch|streetwear)/.test(q)) {
+      return {
+        reply:
+          'JK Collection is a live sample merchandise and contemporary streetwear website built with React, TypeScript, Vite, and Tailwind CSS, featuring curated collections, editorial lookbooks, and adaptive dark/light theming. You can view it live at https://jk-collection-starter.netlify.app/.',
         actions: pickActions(['open_projects']),
       };
     }
@@ -195,7 +202,7 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
   if (/(enterprise|project|portfolio|built|developed|systems)/.test(q)) {
     return {
       reply:
-        'John Kyle has worked on enterprise and web systems including the South Cotabato One Health Information System (enterprise healthcare), Eulap Enterprise ERP (multi-tenant business suite), PayPulse (payroll and organization management), plus open-source tools like JSON Kit and AmortiFlow.',
+        'John Kyle has worked on enterprise and web systems including the South Cotabato One Health Information System (enterprise healthcare), Eulap Enterprise ERP (multi-tenant business suite), PayPulse (payroll and organization management), plus web applications and tools like JSON Kit, AmortiFlow, and JK Collection (sample merch website).',
       actions: pickActions(['open_projects', 'open_experience']),
     };
   }
