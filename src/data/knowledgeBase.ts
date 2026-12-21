@@ -112,7 +112,7 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
     };
   }
 
-  if (/(json kit|json-kit|json studio|amortiflow|paypulse|jk collection|jk-collection|merch|streetwear)/.test(q)) {
+  if (/(json kit|json-kit|json studio|amortiflow|paypulse|jk collection|jk-collection|merch|streetwear|balai narra|balai-narra|resort booking|resort-booking|jk-resort|sanctuary)/.test(q)) {
     if (q.includes('json')) {
       return {
         reply:
@@ -131,6 +131,13 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
       return {
         reply:
           'JK Collection is a live sample merchandise and contemporary streetwear website built with React, TypeScript, Vite, and Tailwind CSS, featuring curated collections, editorial lookbooks, and adaptive dark/light theming. You can view it live at https://jk-collection-starter.netlify.app/.',
+        actions: pickActions(['open_projects']),
+      };
+    }
+    if (/(balai narra|balai-narra|resort booking|resort-booking|jk-resort|sanctuary)/.test(q)) {
+      return {
+        reply:
+          'Balai Narra Resort & Sanctuary is a live sample luxury eco-resort showcase and inquiry-first direct booking web app built with React, Vite, React Router, Tailwind CSS, and Framer Motion. It features multi-criteria accommodation filtering, a 3-step stay inquiry and pricing calculator with WhatsApp/email handoff, and a filterable gallery lightbox. You can view it live at https://jk-resort-booking.netlify.app/.',
         actions: pickActions(['open_projects']),
       };
     }
@@ -202,7 +209,7 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
   if (/(enterprise|project|portfolio|built|developed|systems)/.test(q)) {
     return {
       reply:
-        'John Kyle has worked on enterprise and web systems including the South Cotabato One Health Information System (enterprise healthcare), Eulap Enterprise ERP (multi-tenant business suite), PayPulse (payroll and organization management), plus web applications and tools like JSON Kit, AmortiFlow, and JK Collection (sample merch website).',
+        'John Kyle has worked on enterprise and web systems including the South Cotabato One Health Information System (enterprise healthcare), Eulap Enterprise ERP (multi-tenant business suite), PayPulse (payroll and organization management), plus web applications and tools like JSON Kit, AmortiFlow, JK Collection (sample merch website), and Balai Narra Resort & Sanctuary (sample resort booking website).',
       actions: pickActions(['open_projects', 'open_experience']),
     };
   }

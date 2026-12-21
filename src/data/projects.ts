@@ -352,6 +352,71 @@ export const projectsData: ProjectItem[] = [
         'Abstract editorial layout representing curated streetwear collections, lookbooks, and merchandise storefront presentation.',
     },
   },
+  {
+    slug: 'balai-narra-resort',
+    name: 'Balai Narra Resort & Sanctuary',
+    shortTitle: 'Balai Narra Resort',
+    tagline: 'Luxury eco-resort showcase and inquiry-first direct booking web application.',
+    shortDescription:
+      'Sample hospitality and resort booking web application featuring multi-criteria accommodation filtering, a 3-step stay inquiry and pricing calculator, filterable gallery lightbox, and direct WhatsApp/email concierge handoff.',
+    category: 'Web Applications',
+    categories: ['Web Applications', 'Personal Projects'],
+    status: 'Live Sample Website',
+    featured: true,
+    technologies: [
+      'React',
+      'Vite',
+      'React Router',
+      'Tailwind CSS',
+      'Framer Motion',
+      'Responsive Design',
+      'Netlify',
+    ],
+    links: {
+      live: 'https://jk-resort-booking.netlify.app/',
+    },
+    visualAccent: 'cyan',
+    caseStudy: {
+      overview:
+        'Balai Narra Resort & Sanctuary is a sample luxury eco-resort showcase and inquiry-first direct booking web application crafted for a boutique coastal forest sanctuary in El Nido, Palawan—combining editorial hospitality storytelling with interactive stay planning.',
+      context:
+        'Boutique resorts and private sanctuaries often prefer high-touch direct concierge inquiries over rigid third-party OTA widgets, while still giving prospective guests transparent nightly pricing, date selection, and rich visual exploration.',
+      objectives: [
+        'Present curated accommodations, sanctuary amenities, and destination storytelling in a calm, editorial hospitality interface.',
+        'Enable guests to filter and sort accommodations by category, capacity, and nightly rate with URL-synced state.',
+        'Provide an interactive multi-step stay inquiry flow with live rate calculation and frictionless WhatsApp/email concierge handoff.',
+      ],
+      role: 'Creator & Engineer',
+      contributions: [
+        'Built the multi-page resort experience with route-level code splitting across Home, Accommodations Directory, Accommodation Details, Photo Gallery, and Location & Contact views.',
+        'Implemented multi-criteria filtering and sorting across 8 accommodations and 6 unit categories (Villas, Cabins, Cottages, Heritage Kubos, Private Rooms, and Family Rooms) synced with URL query parameters.',
+        'Engineered a 3-step booking inquiry builder featuring a custom calendar date picker, minimum-night validation, live service and eco-stewardship fee calculation, and pre-filled WhatsApp and email inquiry links.',
+        'Created a 12-photo filterable gallery with a keyboard-accessible lightbox modal, interactive room photo switchers, embedded location map, and FAQ accordion.',
+      ],
+      architecture:
+        'Client-side React SPA bundled with Vite and React Router using lazy-loaded routes, Tailwind CSS custom design tokens, Framer Motion scroll-triggered reveals, and zero-backend inquiry composition deployed on Netlify.',
+      keyFeatures: [
+        'Multi-criteria accommodation directory with category tabs, guest-capacity filter, and sorting synced to URL params',
+        '3-step booking inquiry builder with custom date-range calendar, minimum-night rules, and live pricing breakdown',
+        'Direct WhatsApp and email concierge inquiry handoff with structured stay summaries',
+        '12-photo filterable resort gallery with full-screen keyboard-accessible lightbox',
+        'Dedicated unit detail pages with photo switchers, amenities, policies, and cross-linked sanctuaries',
+        'Location & Contact desk with embedded map, direct message composer, and FAQ accordion',
+      ],
+      challenges: [
+        'Delivering a complete, trustworthy booking inquiry flow—including date validation, nightly rate math, and structured guest summaries—entirely client-side without backend overhead.',
+        'Maintaining fast initial loads and smooth motion transitions while showcasing rich full-bleed resort photography across mobile and desktop viewports.',
+      ],
+      engineeringDecisions: [
+        'Used React.lazy route code-splitting and URL-driven filter state so category deep-links and individual sanctuary pages load cleanly and remain shareable.',
+        'Designed an inquiry-first handoff generating pre-populated WhatsApp and mailto payloads so boutique hospitality teams can manage confirmations directly.',
+      ],
+      outcome:
+        'Deployed live on Netlify (`jk-resort-booking.netlify.app`) as a sample luxury resort showcase and direct booking inquiry web application.',
+      visualCaption:
+        'Abstract architectural layout representing coastal sanctuary accommodations, date-range inquiry flow, and curated hospitality gallery.',
+    },
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {

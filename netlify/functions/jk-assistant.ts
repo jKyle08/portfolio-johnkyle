@@ -87,6 +87,7 @@ VERIFIED PROJECTS:
 4. JSON Kit (Developer Tools, Open Source PWA at github.com/jKyle08/jk-json-studio): Local-first, zero-persistence JSON workspace with Monaco Editor, virtualized Tree/Table views, JSON Diff, Ajv Draft 2020-12 Schema validator, YAML/CSV/XML converters, TypeScript/C#/Java code generator, mock data generator.
 5. AmortiFlow (Personal Projects, Open Source at github.com/jKyle08/amortiflow): Loan amortization and prepayment simulation app with multi-tier extra principal strategies, lump-sum scheduling, Chart.js analytics, CSV/PDF export.
 6. JK Collection (Web Applications, Live Sample Merch Website at https://jk-collection-starter.netlify.app/): Sample merchandise and contemporary streetwear showcase built with React, TypeScript, Vite, and Tailwind CSS featuring curated collections, editorial lookbooks, and adaptive dark/light theming.
+7. Balai Narra Resort & Sanctuary (Web Applications, Live Sample Resort Booking Website at https://jk-resort-booking.netlify.app/): Luxury eco-resort showcase and inquiry-first direct booking web app built with React, Vite, React Router, Tailwind CSS, and Framer Motion featuring multi-criteria accommodation filtering, a 3-step stay inquiry and pricing calculator with WhatsApp/email handoff, and a filterable gallery lightbox.
 
 VERIFIED TECHNOLOGIES:
 - Backend: ASP.NET Core, ASP.NET MVC, Spring Boot, NestJS, Node.js
@@ -363,7 +364,7 @@ function serverFallbackAnswer(message: string): { reply: string; actions: string
   if (/(enterprise|project|portfolio|built|system)/.test(q)) {
     return {
       reply:
-        'John Kyle has worked on the South Cotabato One Health Information System, Eulap Enterprise ERP, PayPulse, JSON Kit, AmortiFlow, and JK Collection (sample merch website).',
+        'John Kyle has worked on the South Cotabato One Health Information System, Eulap Enterprise ERP, PayPulse, JSON Kit, AmortiFlow, JK Collection (sample merch website), and Balai Narra Resort & Sanctuary (sample resort booking website).',
       actions: ['open_projects', 'open_experience'],
     };
   }
