@@ -112,7 +112,7 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
     };
   }
 
-  if (/(json kit|json-kit|json studio|amortiflow|paypulse|jk collection|jk-collection|merch|streetwear|balai narra|balai-narra|resort booking|resort-booking|jk-resort|sanctuary)/.test(q)) {
+  if (/(json kit|json-kit|json studio|amortiflow|paypulse|jk collection|jk-collection|merch|streetwear|balai narra|balai-narra|resort booking|resort-booking|jk-resort|sanctuary|verde court|verde-court|pickleball|court booking)/.test(q)) {
     if (q.includes('json')) {
       return {
         reply:
@@ -138,6 +138,13 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
       return {
         reply:
           'Balai Narra Resort & Sanctuary is a live sample luxury eco-resort showcase and inquiry-first direct booking web app built with React, Vite, React Router, Tailwind CSS, and Framer Motion. It features multi-criteria accommodation filtering, a 3-step stay inquiry and pricing calculator with WhatsApp/email handoff, and a filterable gallery lightbox. You can view it live at https://jk-resort-booking.netlify.app/.',
+        actions: pickActions(['open_projects']),
+      };
+    }
+    if (/(verde court|verde-court|pickleball|court booking)/.test(q)) {
+      return {
+        reply:
+          'Verde Court Club is a live sample pickleball club showcase and hourly court booking web app built with React, Vite, React Router, Tailwind CSS, and Framer Motion. It features 4 court environments, Asia/Manila time-slot scheduling, automatic Off-Peak/Prime mixed-rate pricing, paddle and ball add-ons, and WhatsApp/email handoff. You can view it live at https://splendorous-tanuki-3f5cd4.netlify.app/.',
         actions: pickActions(['open_projects']),
       };
     }
@@ -209,7 +216,7 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
   if (/(enterprise|project|portfolio|built|developed|systems)/.test(q)) {
     return {
       reply:
-        'John Kyle has worked on enterprise and web systems including the South Cotabato One Health Information System (enterprise healthcare), Eulap Enterprise ERP (multi-tenant business suite), PayPulse (payroll and organization management), plus web applications and tools like JSON Kit, AmortiFlow, JK Collection (sample merch website), and Balai Narra Resort & Sanctuary (sample resort booking website).',
+        'John Kyle has worked on enterprise systems including the South Cotabato One Health Information System (enterprise healthcare), Eulap Enterprise ERP (multi-tenant business suite), and PayPulse (payroll and organization management), plus live websites like Verde Court Club (pickleball court booking), Balai Narra Resort & Sanctuary (resort booking), and JK Collection (streetwear merch), as well as open-source tools like JSON Kit and AmortiFlow.',
       actions: pickActions(['open_projects', 'open_experience']),
     };
   }

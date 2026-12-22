@@ -2,6 +2,7 @@ export type ThemeMode = 'dark' | 'light';
 
 export type ProjectCategory =
   | 'Enterprise Systems'
+  | 'Websites'
   | 'Web Applications'
   | 'Mobile Applications'
   | 'Developer Tools'

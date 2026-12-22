@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ExternalLink, Github, Layers, Smartphone, Terminal, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ExternalLink, Github, Globe, Layers, Smartphone, Terminal, ShieldCheck } from 'lucide-react';
 import type { ProjectItem } from '@/types/portfolio';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
@@ -13,9 +13,11 @@ function ProjectAbstractVisual({ project }: { project: ProjectItem }) {
       ? Smartphone
       : project.category === 'Developer Tools'
         ? Terminal
-        : project.slug.includes('health')
-          ? ShieldCheck
-          : Layers;
+        : project.category === 'Websites'
+          ? Globe
+          : project.slug.includes('health')
+            ? ShieldCheck
+            : Layers;
 
   return (
     <div className="relative h-36 w-full overflow-hidden rounded-t-xl border-b border-[var(--border-subtle)] bg-[var(--nested)]">

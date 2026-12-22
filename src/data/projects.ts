@@ -3,10 +3,49 @@ import type { ProjectItem, ProjectCategory } from '@/types/portfolio';
 export const PROJECT_CATEGORIES: ('All' | ProjectCategory)[] = [
   'All',
   'Enterprise Systems',
+  'Websites',
   'Web Applications',
-  'Mobile Applications',
   'Developer Tools',
   'Personal Projects',
+];
+
+export interface ProjectSectionGroup {
+  id: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  slugs: string[];
+}
+
+export const PROJECT_SECTIONS: ProjectSectionGroup[] = [
+  {
+    id: 'enterprise-systems',
+    eyebrow: 'Production & Enterprise',
+    title: 'Enterprise Systems',
+    description:
+      'Mission-critical public-sector health informatics, multi-tenant ERP suites, and organizational platforms.',
+    slugs: [
+      'south-cotabato-one-health-information-system',
+      'eulap-enterprise-erp',
+      'paypulse',
+    ],
+  },
+  {
+    id: 'websites-showcases',
+    eyebrow: 'Live Web Builds',
+    title: 'Websites & Booking Showcases',
+    description:
+      'Interactive business websites and direct booking platforms spanning sports clubs, boutique hospitality, and streetwear commerce.',
+    slugs: ['verde-court-club', 'balai-narra-resort', 'jk-collection'],
+  },
+  {
+    id: 'developer-tools',
+    eyebrow: 'Open Source & Utilities',
+    title: 'Developer Tools & Web Apps',
+    description:
+      'Client-first engineering utilities and financial modeling web applications published open source.',
+    slugs: ['json-kit', 'amortiflow'],
+  },
 ];
 
 export const projectsData: ProjectItem[] = [
@@ -131,10 +170,10 @@ export const projectsData: ProjectItem[] = [
     tagline: 'Payroll and organization management platform built for structured administrative workflows.',
     shortDescription:
       'Web platform focused on payroll operations and organization management with clean data modeling and maintainable web architecture.',
-    category: 'Web Applications',
-    categories: ['Web Applications', 'Enterprise Systems'],
+    category: 'Enterprise Systems',
+    categories: ['Enterprise Systems', 'Web Applications'],
     status: 'Case Study Pending Details',
-    featured: true,
+    featured: false,
     confidentialityNote:
       'Private infrastructure, credentials, and sensitive security implementation details are intentionally excluded.',
     verificationNote:
@@ -254,7 +293,7 @@ export const projectsData: ProjectItem[] = [
     category: 'Personal Projects',
     categories: ['Personal Projects', 'Web Applications'],
     status: 'Open Source Web App',
-    featured: true,
+    featured: false,
     technologies: ['JavaScript', 'HTML', 'CSS', 'Financial Modeling', 'Chart.js', 'CSV / PDF Export'],
     links: {
       github: 'https://github.com/jKyle08/amortiflow',
@@ -299,14 +338,79 @@ export const projectsData: ProjectItem[] = [
     },
   },
   {
+    slug: 'verde-court-club',
+    name: 'Verde Court Club',
+    shortTitle: 'Verde Court Club',
+    tagline: 'Modern pickleball club showcase and hourly court booking web application.',
+    shortDescription:
+      'Sample pickleball club and court reservation web application featuring 4 court environments, Asia/Manila time-slot scheduling, automatic Off-Peak/Prime mixed-rate pricing, equipment add-ons, and direct WhatsApp/email concierge handoff.',
+    category: 'Websites',
+    categories: ['Websites', 'Web Applications', 'Personal Projects'],
+    status: 'Live Sample Website',
+    featured: true,
+    technologies: [
+      'React',
+      'Vite',
+      'React Router',
+      'Tailwind CSS',
+      'Framer Motion',
+      'Responsive Design',
+      'Netlify',
+    ],
+    links: {
+      live: 'https://splendorous-tanuki-3f5cd4.netlify.app/',
+    },
+    visualAccent: 'teal',
+    caseStudy: {
+      overview:
+        'Verde Court Club ("Championship pickleball, booked by the hour.") is a sample boutique pickleball club showcase and interactive court reservation web application—combining editorial architectural design with a 3-step hourly booking workflow across 4 dedicated court environments.',
+      context:
+        'Sports clubs and recreational venues need a fast, transparent way for players to browse court surfaces, compare Off-Peak vs. Prime Lights hourly pricing, reserve multi-hour slots with gear rentals, and confirm play without navigating clunky legacy booking portals.',
+      objectives: [
+        'Present all 4 court environments (Indoor Pro, Covered Pavilion, Outdoor Floodlit, and Training & Drills) with clear specs, rates, and etiquette.',
+        'Deliver a real-time client-side booking flow with Asia/Manila (GMT+8) slot availability, multi-hour selection, and automatic mixed-rate calculation across the 5:00 PM Prime cutoff.',
+        'Support optional paddle and ball rental add-ons alongside an instant demo booking reference and prefilled WhatsApp/email club desk handoff.',
+      ],
+      role: 'Creator & Engineer',
+      contributions: [
+        'Built the multi-page club web application spanning Club Home, Courts & Rates directory with URL-synced category filters, Court Detail & Booking pages, Photo Gallery, and Location & Club Desk.',
+        'Implemented an interactive 3-step reservation flow featuring a 30-day Asia/Manila calendar, hourly slot grid (Open, Selected, Demo Hold, and Passed states), duration controls (1–4 hrs), and live Off-Peak/Prime split rate calculation.',
+        'Added equipment rental add-ons (paddle rentals with player-cap validation and match/drill ball options), a filterable gallery with full-preview modal, and a scroll-adaptive navigation header.',
+        'Created direct WhatsApp, email, and clipboard-copy inquiry handoffs on both the booking confirmation step and the Club Desk contact page.',
+      ],
+      architecture:
+        'Client-side React SPA bundled with Vite and React Router, styled with Tailwind CSS and editorial typography (Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono), enhanced with Framer Motion transitions, and deployed on Netlify.',
+      keyFeatures: [
+        '4-court catalog (Indoor Pro, Covered Pavilion, Outdoor Floodlit, Training & Drills) with URL-synced category filtering',
+        '3-step hourly court booking flow with 30-day Asia/Manila calendar and elapsed-slot detection',
+        'Automatic Off-Peak (6 AM–5 PM) and Prime Lights (5 PM–10 PM) mixed-rate pricing calculator',
+        'Paddle rental (capped per session) and match/drill ball add-on pricing',
+        'Instant demo booking reference plus prefilled WhatsApp and email club desk handoff',
+        'Filterable club photo gallery, court rules & etiquette guide, and scroll-adaptive navigation',
+      ],
+      challenges: [
+        'Accurately handling mixed-rate hourly sessions that span the 5:00 PM Off-Peak-to-Prime transition while keeping slot availability and elapsed-hour states accurate in Asia/Manila time.',
+        'Balancing a refined editorial club aesthetic with dense interactive booking controls across mobile and desktop viewports.',
+      ],
+      engineeringDecisions: [
+        'Computed slot eligibility and mixed-rate breakdowns deterministically in client-side state so players see immediate pricing updates as they adjust court, start time, duration, and gear add-ons.',
+        'Used URL query parameters for court category filters and paired the simulated reservation flow with prefilled WhatsApp/email handoffs for zero-backend hospitality operations.',
+      ],
+      outcome:
+        'Deployed live on Netlify (`splendorous-tanuki-3f5cd4.netlify.app`) as a sample pickleball club showcase and hourly court booking web application.',
+      visualCaption:
+        'Abstract architectural layout representing multi-court pickleball scheduling, Off-Peak/Prime pricing logic, and club reservation flow.',
+    },
+  },
+  {
     slug: 'jk-collection',
     name: 'JK Collection',
     shortTitle: 'JK Collection',
     tagline: 'Contemporary streetwear & merchandise showcase website with editorial lookbooks and curated collections.',
     shortDescription:
       'Sample merchandise and contemporary streetwear website featuring heavyweight architectural silhouettes, curated apparel collections, editorial lookbooks, and adaptive light/dark theming.',
-    category: 'Web Applications',
-    categories: ['Web Applications', 'Personal Projects'],
+    category: 'Websites',
+    categories: ['Websites', 'Web Applications', 'Personal Projects'],
     status: 'Live Sample Website',
     featured: true,
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Responsive Design', 'Netlify'],
@@ -359,8 +463,8 @@ export const projectsData: ProjectItem[] = [
     tagline: 'Luxury eco-resort showcase and inquiry-first direct booking web application.',
     shortDescription:
       'Sample hospitality and resort booking web application featuring multi-criteria accommodation filtering, a 3-step stay inquiry and pricing calculator, filterable gallery lightbox, and direct WhatsApp/email concierge handoff.',
-    category: 'Web Applications',
-    categories: ['Web Applications', 'Personal Projects'],
+    category: 'Websites',
+    categories: ['Websites', 'Web Applications', 'Personal Projects'],
     status: 'Live Sample Website',
     featured: true,
     technologies: [

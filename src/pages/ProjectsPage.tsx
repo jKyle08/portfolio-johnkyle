@@ -1,19 +1,29 @@
 import { useState, useMemo } from 'react';
 import { Search, X } from 'lucide-react';
-import { projectsData, PROJECT_CATEGORIES } from '@/data/projects';
+import { projectsData, PROJECT_CATEGORIES, PROJECT_SECTIONS } from '@/data/projects';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { ProjectCard } from '@/components/projects/ProjectCard';
+import { Badge } from '@/components/ui/Badge';
 import { cn } from '@/lib/utils';
 import type { ProjectCategory } from '@/types/portfolio';
 
 export function ProjectsPage() {
   useDocumentMeta(
     'Projects | JKO Tech — John Kyle Lastimosa',
-    'Explore enterprise systems, web applications, mobile integrations, and developer tools built by John Kyle Lastimosa.'
+    'Explore enterprise systems, live booking and showcase websites, web applications, and developer tools built by John Kyle Lastimosa.'
   );
 
   const [selectedCategory, setSelectedCategory] = useState<'All' | ProjectCategory>('All');
   const [query, setQuery] = useState('');
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { All: projectsData.length };
+    for (const category of PROJECT_CATEGORIES) {
+      if (category === 'All') continue;
+      counts[category] = projectsData.filter((p) => p.categories.includes(category)).length;
+    }
+    return counts;
+  }, []);
 
   const filteredProjects = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -24,10 +34,23 @@ export function ProjectsPage() {
         !q ||
         project.name.toLowerCase().includes(q) ||
         project.shortDescription.toLowerCase().includes(q) ||
+        project.category.toLowerCase().includes(q) ||
         project.technologies.some((t) => t.toLowerCase().includes(q));
       return matchesCategory && matchesQuery;
     });
   }, [selectedCategory, query]);
+
+  const groupedSections = useMemo(() => {
+    const bySlug = new Map(projectsData.map((p) => [p.slug, p]));
+    return PROJECT_SECTIONS.map((section) => ({
+      ...section,
+      items: section.slugs
+        .map((slug) => bySlug.get(slug))
+        .filter((p): p is (typeof projectsData)[number] => Boolean(p)),
+    })).filter((section) => section.items.length > 0);
+  }, []);
+
+  const showGroupedView = selectedCategory === 'All' && query.trim() === '';
 
   return (
     <div className="py-14 sm:py-20">
@@ -41,7 +64,7 @@ export function ProjectsPage() {
             Projects
           </h1>
           <p className="text-base text-[var(--text-secondary)]">
-            A curated selection of enterprise systems, web applications, mobile integrations, and open-source developer tools.
+            A curated selection of enterprise systems, live booking and showcase websites, web applications, and open-source developer tools.
           </p>
         </div>
 
@@ -50,6 +73,7 @@ export function ProjectsPage() {
           <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
             {PROJECT_CATEGORIES.map((category) => {
               const active = selectedCategory === category;
+              const count = categoryCounts[category] ?? 0;
               return (
                 <button
                   key={category}
@@ -58,13 +82,21 @@ export function ProjectsPage() {
                   aria-selected={active}
                   onClick={() => setSelectedCategory(category)}
                   className={cn(
-                    'rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer',
+                    'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer',
                     active
                       ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
                       : 'border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-secondary)] hover:border-[var(--accent-border)] hover:text-[var(--text-primary)]'
                   )}
                 >
-                  {category}
+                  <span>{category}</span>
+                  <span
+                    className={cn(
+                      'font-mono text-[10px]',
+                      active ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'
+                    )}
+                  >
+                    {count}
+                  </span>
                 </button>
               );
             })}
@@ -93,8 +125,40 @@ export function ProjectsPage() {
           </div>
         </div>
 
-        {/* Projects Grid */}
-        {filteredProjects.length === 0 ? (
+        {/* Projects Content */}
+        {showGroupedView ? (
+          <div className="space-y-14">
+            {groupedSections.map((section) => (
+              <section key={section.id} aria-labelledby={`section-${section.id}`} className="space-y-6">
+                <div className="flex flex-col gap-2 border-b border-[var(--border-subtle)] pb-4 sm:flex-row sm:items-end sm:justify-between">
+                  <div className="space-y-1">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent)]">
+                      {section.eyebrow}
+                    </p>
+                    <h2
+                      id={`section-${section.id}`}
+                      className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)]"
+                    >
+                      {section.title}
+                    </h2>
+                    <p className="text-sm text-[var(--text-secondary)] max-w-2xl">
+                      {section.description}
+                    </p>
+                  </div>
+                  <Badge variant="subtle" className="self-start sm:self-auto font-mono text-[11px]">
+                    {section.items.length} {section.items.length === 1 ? 'project' : 'projects'}
+                  </Badge>
+                </div>
+
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {section.items.map((project) => (
+                    <ProjectCard key={project.slug} project={project} />
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+        ) : filteredProjects.length === 0 ? (
           <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-12 text-center space-y-2">
             <p className="text-base font-medium text-[var(--text-primary)]">
               No projects match your current filter.

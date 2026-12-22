@@ -177,10 +177,10 @@ export function HomePage() {
             <SectionHeading
               eyebrow="Selected Work"
               title="Featured Projects"
-              description="Enterprise systems, web applications, mobile integrations, and developer utilities built for clarity and real-world operations."
+              description="Enterprise systems, live booking and showcase websites, and developer utilities built for clarity and real-world operations."
               action={
                 <Link to="/projects" className={buttonClasses('outline', 'sm')}>
-                  All Projects <ArrowRight className="h-3.5 w-3.5" />
+                  All Projects ({projectsData.length}) <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               }
             />
