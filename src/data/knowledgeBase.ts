@@ -112,7 +112,7 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
     };
   }
 
-  if (/(json kit|json-kit|json studio|amortiflow|paypulse|jk collection|jk-collection|merch|streetwear|balai narra|balai-narra|resort booking|resort-booking|jk-resort|sanctuary|verde court|verde-court|pickleball|court booking)/.test(q)) {
+  if (/(json kit|json-kit|json studio|amortiflow|paypulse|jk collection|jk-collection|merch|streetwear|balai narra|balai-narra|resort booking|resort-booking|jk-resort|sanctuary|verde court|verde-court|pickleball|court booking|casa gather|casa-gather|event rental|jkeventrental)/.test(q)) {
     if (q.includes('json')) {
       return {
         reply:
@@ -145,6 +145,13 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
       return {
         reply:
           'Verde Court Club is a live sample pickleball club showcase and hourly court booking web app built with React, Vite, React Router, Tailwind CSS, and Framer Motion. It features 4 court environments, Asia/Manila time-slot scheduling, automatic Off-Peak/Prime mixed-rate pricing, paddle and ball add-ons, and WhatsApp/email handoff. You can view it live at https://splendorous-tanuki-3f5cd4.netlify.app/.',
+        actions: pickActions(['open_projects']),
+      };
+    }
+    if (/(casa gather|casa-gather|event rental|jkeventrental)/.test(q)) {
+      return {
+        reply:
+          'Casa Gather Rentals is a live sample event furniture and equipment rental web app built with React, Vite, React Router, Tailwind CSS, and Framer Motion. It features 4 turnkey guest packages, 14 à la carte catalog items across 6 categories, a 3-step multi-day quote builder with delivery tiers, a filterable styling gallery, and WhatsApp/email handoff. You can view it live at https://jkeventrental.netlify.app/.',
         actions: pickActions(['open_projects']),
       };
     }
@@ -216,7 +223,7 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
   if (/(enterprise|project|portfolio|built|developed|systems)/.test(q)) {
     return {
       reply:
-        'John Kyle has worked on enterprise systems including the South Cotabato One Health Information System (enterprise healthcare), Eulap Enterprise ERP (multi-tenant business suite), and PayPulse (payroll and organization management), plus live websites like Verde Court Club (pickleball court booking), Balai Narra Resort & Sanctuary (resort booking), and JK Collection (streetwear merch), as well as open-source tools like JSON Kit and AmortiFlow.',
+        'John Kyle has worked on enterprise systems including the South Cotabato One Health Information System (enterprise healthcare), Eulap Enterprise ERP (multi-tenant business suite), and PayPulse (payroll and organization management), plus live websites like Casa Gather Rentals (event equipment rentals & quote builder), Verde Court Club (pickleball court booking), Balai Narra Resort & Sanctuary (resort booking), and JK Collection (streetwear merch), as well as open-source tools like JSON Kit and AmortiFlow.',
       actions: pickActions(['open_projects', 'open_experience']),
     };
   }

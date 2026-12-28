@@ -35,8 +35,8 @@ export const PROJECT_SECTIONS: ProjectSectionGroup[] = [
     eyebrow: 'Live Web Builds',
     title: 'Websites & Booking Showcases',
     description:
-      'Interactive business websites and direct booking platforms spanning sports clubs, boutique hospitality, and streetwear commerce.',
-    slugs: ['verde-court-club', 'balai-narra-resort', 'jk-collection'],
+      'Interactive business websites and direct booking platforms spanning event equipment rentals, sports clubs, boutique hospitality, and streetwear commerce.',
+    slugs: ['casa-gather-rentals', 'verde-court-club', 'balai-narra-resort', 'jk-collection'],
   },
   {
     id: 'developer-tools',
@@ -519,6 +519,71 @@ export const projectsData: ProjectItem[] = [
         'Deployed live on Netlify (`jk-resort-booking.netlify.app`) as a sample luxury resort showcase and direct booking inquiry web application.',
       visualCaption:
         'Abstract architectural layout representing coastal sanctuary accommodations, date-range inquiry flow, and curated hospitality gallery.',
+    },
+  },
+  {
+    slug: 'casa-gather-rentals',
+    name: 'Casa Gather Rentals',
+    shortTitle: 'Casa Gather Rentals',
+    tagline: 'Event furniture & equipment rental showcase with turnkey packages and interactive quote builder.',
+    shortDescription:
+      'Sample event equipment rental web application featuring 4 turnkey guest packages, 14 à la carte catalog items across 6 categories, a 3-step multi-day quote builder with delivery tiers, and direct WhatsApp/email handoff.',
+    category: 'Websites',
+    categories: ['Websites', 'Web Applications', 'Personal Projects'],
+    status: 'Live Sample Website',
+    featured: true,
+    technologies: [
+      'React',
+      'Vite',
+      'React Router',
+      'Tailwind CSS',
+      'Framer Motion',
+      'Responsive Design',
+      'Netlify',
+    ],
+    links: {
+      live: 'https://jkeventrental.netlify.app/',
+    },
+    visualAccent: 'blue',
+    caseStudy: {
+      overview:
+        'Casa Gather Rentals ("Curated event furniture, delivered and styled for every celebration.") is a sample event furniture and equipment rental web application for Makati & Metro Manila—enabling hosts and planners to choose turnkey guest packages or assemble a custom multi-day rental quote.',
+      context:
+        'Private hosts, wedding planners, and corporate organizers often face slow manual back-and-forth just to get an initial equipment rental estimate. Providing transparent daily rates, bundle savings, multi-day duration pricing, and delivery/setup tiers upfront streamlines event planning.',
+      objectives: [
+        'Offer dual browsing paths: 4 turnkey event packages (30 to 100 guests) with visible bundle savings alongside 14 à la carte rental items across 6 categories.',
+        'Provide a guided 3-step quote builder supporting 1–7 day rental durations, live estimate breakdowns, and 3 delivery/setup tiers.',
+        'Enable frictionless zero-backend inquiry handoff via prefilled WhatsApp, email, and clipboard-copy quote summaries.',
+      ],
+      role: 'Creator & Engineer',
+      contributions: [
+        'Built the multi-page rental application spanning Home, Event Packages, Rental Catalog with 6 category filters and URL query params, Item Detail spec pages, Event Styling Gallery with modal lightbox, Quote Builder, and Showroom Contact.',
+        'Implemented 4 turnkey event packages with itemized breakdowns, savings calculations, interactive per-item photo previews, and expandable optional add-on counters.',
+        'Engineered a persistent floating quote bar and 3-step Quote Builder (Items & Dates, Event Details, Review & Confirm) featuring an interactive calendar picker, 1–7 day duration controls, and delivery/setup tier pricing.',
+        'Added multi-photo item card carousels, quick-quantity presets on item spec pages, cross-sell pairing recommendations, and prefilled WhatsApp/email/clipboard quote export.',
+      ],
+      architecture:
+        'Client-side React SPA bundled with Vite and React Router, styled with Tailwind CSS custom editorial tokens (Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono), enhanced with Framer Motion transitions, and deployed on Netlify.',
+      keyFeatures: [
+        '4 turnkey event packages (30–100 guests) with itemized lists, savings badges, and expandable add-on counters',
+        '14 à la carte rental items across 6 categories (Tables, Chairs, Tents & Canopies, Linens & Drapery, Lighting, Sound & Catering) with SKU specs and photo carousels',
+        'Persistent floating quote bar and sticky live estimate breakdown sidebar',
+        '3-step Quote Builder with calendar date picker, 1–7 day rental duration selector, and 3 delivery/setup tiers',
+        'Prefilled WhatsApp, email, and clipboard-copy quote handoff plus simulated demo reservation confirmation',
+        'Filterable Event Styling Gallery with modal lightbox and Showroom & Warehouse Contact desk',
+      ],
+      challenges: [
+        'Keeping combined package, add-on, and à la carte cart calculations accurate across variable 1–7 day rental durations and delivery/setup tiers entirely client-side.',
+        'Presenting dense catalog specs, package breakdowns, and multi-step quote controls while preserving a warm editorial aesthetic across mobile and desktop viewports.',
+      ],
+      engineeringDecisions: [
+        'Managed package bundles, optional add-ons, and individual SKU quantities in unified client-side quote state so totals update instantaneously in both the floating bar and checkout sidebar.',
+        'Paired URL-driven category filtering with zero-backend WhatsApp, mailto, and clipboard quote handoffs so event rental teams can receive structured inquiries immediately.',
+      ],
+      outcome:
+        'Deployed live on Netlify (`jkeventrental.netlify.app`) as a sample event furniture and equipment rental showcase and quote builder web application.',
+      visualCaption:
+        'Abstract editorial layout representing turnkey event packages, à la carte rental catalog, and multi-day quote calculation flow.',
     },
   },
 ];
