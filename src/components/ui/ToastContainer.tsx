@@ -22,7 +22,7 @@ export function ToastContainer() {
         return (
           <div
             key={toast.id}
-            role="status"
+            role={toast.variant === 'error' ? 'alert' : 'status'}
             className={cn(
               'pointer-events-auto flex items-start gap-3 rounded-xl border px-4 py-3 shadow-[var(--shadow-elevated)] jko-glass',
               toast.variant === 'error'
@@ -33,9 +33,12 @@ export function ToastContainer() {
             )}
           >
             <Icon
+              aria-hidden="true"
               className={cn(
                 'h-4 w-4 mt-0.5 shrink-0',
-                toast.variant === 'error' ? 'text-rose-400' : 'text-[var(--accent)]'
+                toast.variant === 'error'
+                  ? 'text-rose-600 dark:text-rose-400'
+                  : 'text-[var(--accent)]'
               )}
             />
             <div className="min-w-0 flex-1">

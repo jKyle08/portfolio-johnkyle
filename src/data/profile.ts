@@ -4,11 +4,12 @@ export const profileData = {
   owner: 'John Kyle Lastimosa',
   fullName: 'John Kyle O. Lastimosa',
   role: 'Software Engineer',
+  professionalTitle: 'Software Engineer | Full-Stack & Backend Systems',
   headline: 'Engineering intelligent systems that matter.',
   positioning:
-    'Software engineer designing reliable, scalable, and maintainable applications for real-world operations.',
+    'I build reliable enterprise applications, backend systems, APIs, and modern web solutions that solve real business problems.',
   heroIntro:
-    "I'm John Kyle Lastimosa, a software engineer building reliable backend systems, APIs, enterprise applications, and modern web platforms.",
+    'I build reliable enterprise applications, backend systems, APIs, and modern web solutions that solve real business problems.',
   location: 'Santo Niño, South Cotabato, Philippines',
   timezone: 'Asia/Manila (UTC+8)',
   email: 'johnkyle.lastimosa99@gmail.com',
@@ -22,11 +23,11 @@ export const profileData = {
   logoLightUrl: '/images/logos/jk-logo-primary-light.webp',
   monogramUrl: '/images/icons/jk-monogram.webp',
   faviconUrl: '/images/icons/favicon-64.png',
-  bannerUrl: '/images/banner.jpeg',
+  bannerUrl: '/images/banner-bg.jpg',
   resumePdfUrl: '/files/john-kyle-lastimosa-resume.pdf',
   availabilityNote: 'Open to technical discussions, consulting inquiries, and engineering collaborations',
   education: {
-    degree: 'Bachelor of Science in Information Technology',
+    degree: 'BS in Information Technology',
     major: 'Major in Database Management',
     institution: 'Mindanao State University – General Santos City',
     period: 'August 2015 – June 2019',
@@ -96,10 +97,26 @@ export const profileData = {
     },
   ],
   workingApproach: [
-    'Start by understanding operational workflows, edge cases, and data boundaries before writing code.',
-    'Break complex requirements into verifiable milestones with clear contracts between backend, database, and UI layers.',
-    'Collaborate closely with stakeholders, domain specialists, and fellow engineers through structured feedback and code reviews.',
-    'Document architectural decisions and maintain clean repositories so onboarding and maintenance stay straightforward.',
+    {
+      title: 'Discovery',
+      description:
+        'Start by understanding operational workflows, edge cases, and data boundaries before writing code.',
+    },
+    {
+      title: 'Milestone-Based Delivery',
+      description:
+        'Break complex requirements into verifiable milestones with clear contracts between backend, database, and UI layers.',
+    },
+    {
+      title: 'Collaboration',
+      description:
+        'Work closely with stakeholders, domain specialists, and fellow engineers through structured feedback and code reviews.',
+    },
+    {
+      title: 'Documentation',
+      description:
+        'Record architectural decisions and keep repositories clear so onboarding and long-term maintenance stay straightforward.',
+    },
   ],
   selectedTechHighlights: [
     'ASP.NET Core',

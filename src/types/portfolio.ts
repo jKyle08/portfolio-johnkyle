@@ -8,6 +8,30 @@ export type ProjectCategory =
   | 'Developer Tools'
   | 'Personal Projects';
 
+export type FeatureImplementationStatus =
+  | 'Implemented'
+  | 'Partially Implemented'
+  | 'Planned';
+
+export type ArchitectureDiagramKey = 'scohis' | 'paypulse' | 'json-kit';
+
+export interface ProjectFeatureItem {
+  title: string;
+  description?: string;
+  status?: FeatureImplementationStatus;
+}
+
+export interface ProjectOwnershipBreakdown {
+  myContributions: string[];
+  teamResponsibilities: string[];
+  systemCapabilities: string[];
+}
+
+export interface ProjectStackGroup {
+  label: string;
+  items: string[];
+}
+
 export interface ProjectItem {
   slug: string;
   name: string;
@@ -18,6 +42,10 @@ export interface ProjectItem {
   categories: ProjectCategory[];
   status: string;
   featured: boolean;
+  isCaseStudy?: boolean;
+  featuredRank?: string;
+  featuredCategory?: string;
+  featuredPositioning?: string;
   confidentialityNote?: string;
   verificationNote?: string;
   technologies: string[];
@@ -31,14 +59,28 @@ export interface ProjectItem {
     context: string;
     objectives: string[];
     role: string;
+    responsibilitiesSummary?: string;
+    ownershipBreakdown?: ProjectOwnershipBreakdown;
     contributions: string[];
     architecture: string;
+    architectureHighlights?: { label: string; detail: string }[];
+    architectureDiagram?: ArchitectureDiagramKey;
     keyFeatures: string[];
+    structuredFeatures?: ProjectFeatureItem[];
     challenges: string[];
     engineeringDecisions: string[];
     outcome: string;
+    currentStatusDetail?: string;
+    stackGroups?: ProjectStackGroup[];
     visualCaption: string;
+    relatedSlugs?: string[];
   };
+}
+
+export interface EmploymentPhase {
+  label: string;
+  period: string;
+  summary: string;
 }
 
 export interface ExperienceItem {
@@ -50,9 +92,16 @@ export interface ExperienceItem {
   isCurrent: boolean;
   location: string;
   description: string;
+  employmentPhases?: EmploymentPhase[];
   responsibilities: string[];
+  technicalContributions: string[];
   technologies: string[];
-  relatedProjects: { label: string; slug?: string }[];
+  relatedProjects: { label: string; slug?: string; context?: string }[];
+}
+
+export interface WorkingApproachItem {
+  title: string;
+  description: string;
 }
 
 export interface SkillGroup {

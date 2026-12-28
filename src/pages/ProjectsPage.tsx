@@ -4,6 +4,7 @@ import { projectsData, PROJECT_CATEGORIES, PROJECT_SECTIONS } from '@/data/proje
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { ProjectCard } from '@/components/projects/ProjectCard';
 import { Badge } from '@/components/ui/Badge';
+import { PageTransition } from '@/components/motion/MotionPrimitives';
 import { cn } from '@/lib/utils';
 import type { ProjectCategory } from '@/types/portfolio';
 
@@ -53,18 +54,18 @@ export function ProjectsPage() {
   const showGroupedView = selectedCategory === 'All' && query.trim() === '';
 
   return (
-    <div className="py-14 sm:py-20">
+    <PageTransition className="py-14 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Header */}
-        <div className="max-w-2xl space-y-2">
+        <div className="max-w-2xl space-y-2.5">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--accent)]">
-            Portfolio &amp; Case Studies
+            Engineering Case Studies &amp; Project Gallery
           </p>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
             Projects
           </h1>
-          <p className="text-base text-[var(--text-secondary)]">
-            A curated selection of enterprise systems, live booking and showcase websites, web applications, and open-source developer tools.
+          <p className="text-base leading-relaxed text-[var(--text-secondary)]">
+            Featured technical case studies covering enterprise healthcare, independent product development, and local-first developer tooling—followed by interactive website demonstrations and open-source experiments.
           </p>
         </div>
 
@@ -152,7 +153,11 @@ export function ProjectsPage() {
 
                 <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                   {section.items.map((project) => (
-                    <ProjectCard key={project.slug} project={project} />
+                    <ProjectCard
+                      key={project.slug}
+                      project={project}
+                      featuredVariant={Boolean(section.featuredCards)}
+                    />
                   ))}
                 </div>
               </section>
@@ -175,6 +180,6 @@ export function ProjectsPage() {
           </div>
         )}
       </div>
-    </div>
+    </PageTransition>
   );
 }

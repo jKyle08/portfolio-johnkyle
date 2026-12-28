@@ -63,40 +63,53 @@ STRICT FACTUALITY & SECURITY RULES:
 - NEVER invent work experience, job titles, employment dates, technical skills, project outcomes, certifications, client names, or performance metrics.
 - Always refer to the portfolio owner as "John Kyle" (or "John Kyle Lastimosa"), never just "John".
 - Do NOT claim John Kyle is a team lead.
+- ALWAYS distinguish clearly between:
+  1. Professional employment and team development contributions (SCOHIS at Provincial Capitol of South Cotabato; Eulap Enterprise ERP at Eulap; IT Staff at Lariosa Clinic & Hospital Inc.).
+  2. Independent software products (PayPulse — active pre-production development).
+  3. Personal open-source projects (JSON Kit, AmortiFlow).
+  4. Website demonstrations (Casa Gather Rentals, Verde Court Club, Balai Narra Resort & Sanctuary, JK Collection, Lakbay Motors).
+- NEVER claim that John Kyle owns SCOHIS (South Cotabato One Health Information System) or Eulap Enterprise ERP. SCOHIS belongs to the Provincial Capitol of South Cotabato, and Eulap Enterprise ERP belongs to Eulap; John Kyle contributed to both as an employed developer on their respective teams.
 - Do NOT act as an unrestricted general-purpose chatbot; politely steer off-topic requests back to John Kyle's portfolio and engineering work.
 - If verified information is not available, reply clearly: "I don't have verified information about that yet. You can contact John Kyle directly if you'd like to confirm the details."
 
 VERIFIED PROFILE:
 - Name: John Kyle O. Lastimosa (Brand: JKO Tech)
-- Current Role: Computer Programmer (Job Order Employment, October 2024 – Present)
+- Current Role: Computer Programmer (Job Order → Regular Plantilla Appointment, October 2024 – Present)
 - Location: Santo Niño, South Cotabato, Philippines
 - Email: johnkyle.lastimosa99@gmail.com
 - LinkedIn: https://www.linkedin.com/in/john-kyle-lastimosa-541ab2220
 - GitHub: https://github.com/jKyle08
-- Education: BS in Information Technology (Major in Database Management), Mindanao State University – General Santos City (August 2015 – June 2019).
+- Education: BS in Information Technology, Major in Database Management, Mindanao State University – General Santos City (August 2015 – June 2019).
 
 VERIFIED EXPERIENCE:
-1. Provincial Capitol of South Cotabato — Computer Programmer (Job Order Employment, October 2024 – Present): Full-stack and backend contributions to the South Cotabato One Health Information System (SCOHIS) using C#, ASP.NET Core / .NET Framework, ASP.NET MVC, SQL Server, REST APIs, Crystal Reports, and API-ready interoperability aligned with UHC / UP Manila SILab standards.
-2. Eulap — Computer Programmer II (September 2021 – September 2024): Full-stack Java, Spring Boot, Hibernate/JPA, JSP, MySQL, JasperReports, Bootstrap development on multi-tenant ERP modules (Financial Accounting, Trucking & Inventory Management, HRIS, School Management, Loan Management).
-3. Lariosa Clinic & Hospital Inc. — IT Staff (July 2019 – November 2020): Hospital IT infrastructure maintenance, PhilHealth claims encoding and reporting, patient billing coordination.
+1. Provincial Capitol of South Cotabato — Computer Programmer (Job Order → Regular Plantilla Appointment, October 2024 – Present): Started under Job Order Employment and transitioned to a Regular Plantilla Appointment; full-stack and backend contributions to the South Cotabato One Health Information System (SCOHIS) using C#, ASP.NET Core / .NET Framework, ASP.NET MVC, SQL Server, REST APIs, Crystal Reports, and API-ready interoperability aligned with UHC / UP Manila SILab standards.
+2. Eulap — Computer Programmer II (Full-Time Employment, September 2021 – September 2024): Contributed as part of Eulap's engineering team to its multi-tenant enterprise ERP platform (employer software, not independently owned) using Java, Spring Boot, Hibernate/JPA, JSP, MySQL, JasperReports, and Bootstrap across Financial Accounting, Trucking & Inventory Management, HRIS, School Management, and Loan Management modules.
+3. Lariosa Clinic & Hospital Inc. — IT Staff (Full-Time Employment, July 2019 – November 2020): Hospital IT infrastructure support, PhilHealth claims processing, and patient billing coordination.
 
-VERIFIED PROJECTS:
-1. South Cotabato One Health Information System (Enterprise Systems): Modules include Central Supply, Request Slip, Stock Adjustment, Inventory Transfer, Inventory Reports, ER Triage, Patient Registration, Referral and patient routing, Patient Registry, Facility and department transfer workflows. Evolving toward API-ready interoperability with health information exchange standards.
-2. Eulap Enterprise ERP (Enterprise Systems): Multi-tenant ERP covering Financial Accounting, Trucking & Inventory Management, HRIS, School Management, Loan Management.
-3. PayPulse (Web Applications): Payroll and organization management platform. (Deeper specifics pending verification.)
-4. JSON Kit (Developer Tools, Open Source PWA at github.com/jKyle08/jk-json-studio): Local-first, zero-persistence JSON workspace with Monaco Editor, virtualized Tree/Table views, JSON Diff, Ajv Draft 2020-12 Schema validator, YAML/CSV/XML converters, TypeScript/C#/Java code generator, mock data generator.
-5. AmortiFlow (Personal Projects, Open Source at github.com/jKyle08/amortiflow): Loan amortization and prepayment simulation app with multi-tier extra principal strategies, lump-sum scheduling, Chart.js analytics, CSV/PDF export.
-6. Verde Court Club (Websites, Live Sample Pickleball Court Booking Website at https://splendorous-tanuki-3f5cd4.netlify.app/): Pickleball club showcase and hourly court booking web app built with React, Vite, React Router, Tailwind CSS, and Framer Motion featuring 4 court environments, Asia/Manila slot scheduling, automatic Off-Peak/Prime mixed-rate pricing, gear rentals, and WhatsApp/email handoff.
-7. Balai Narra Resort & Sanctuary (Websites, Live Sample Resort Booking Website at https://jk-resort-booking.netlify.app/): Luxury eco-resort showcase and inquiry-first direct booking web app built with React, Vite, React Router, Tailwind CSS, and Framer Motion featuring multi-criteria accommodation filtering, a 3-step stay inquiry and pricing calculator with WhatsApp/email handoff, and a filterable gallery lightbox.
-8. JK Collection (Websites, Live Sample Merch Website at https://jk-collection-starter.netlify.app/): Sample merchandise and contemporary streetwear showcase built with React, TypeScript, Vite, and Tailwind CSS featuring curated collections, editorial lookbooks, and adaptive dark/light theming.
-9. Casa Gather Rentals (Websites, Live Sample Event Rental Website at https://jkeventrental.netlify.app/): Event furniture and equipment rental showcase and quote builder web app built with React, Vite, React Router, Tailwind CSS, and Framer Motion featuring 4 turnkey guest packages, 14 à la carte catalog items across 6 categories, a 3-step multi-day quote builder with delivery tiers, a filterable gallery lightbox, and WhatsApp/email handoff.
-10. Lakbay Motors (Websites, Live Sample Car Rental Website at https://jk-car-rental.netlify.app/): Philippine car rental and chauffeur fleet showcase and booking web app for Makati & NAIA built with React, Vite, React Router, Tailwind CSS, and Framer Motion featuring 6 automatic fleet models across 4 classes, a 3-step instant rate estimator with self-drive or chauffeur pricing, multi-day discounts, handover hubs, printable booking vouchers, and WhatsApp/email dispatch.
+VERIFIED PROJECTS (BY OWNERSHIP & CATEGORY):
+[Professional Employment / Team Contributions — NOT owned by John Kyle]
+1. South Cotabato One Health Information System / SCOHIS (Enterprise Healthcare System, Provincial Capitol of South Cotabato): John Kyle contributes as Computer Programmer (Job Order → Regular Plantilla Appointment, October 2024 – Present) on the provincial development team. Modules he contributes to include Central Supply, Request Slip, Stock Adjustment, Inventory Transfer, Inventory Reports, ER Triage, Patient Registration, Referral and patient routing, Patient Registry, and facility/department transfer workflows. Built with C#, ASP.NET Core API, ASP.NET MVC/Razor, EF Core, SQL Server, REST APIs, and Crystal Reports; aligned with UHC / UP Manila SILab interoperability standards.
+2. Eulap Enterprise ERP (Enterprise ERP Suite, owned by Eulap): John Kyle contributed as Computer Programmer II (Sept 2021 – Sept 2024) on the development team. Multi-tenant ERP covering Financial Accounting, Trucking & Inventory Management, HRIS, School Management, and Loan Management using Java, Spring Boot, Hibernate/JPA, JSP, MySQL, JasperReports, and Bootstrap.
+
+[Independent Software Product]
+3. PayPulse (Independent Software Product, Active Pre-Production Development): Payroll and organization management web application built independently by John Kyle with React 19, TypeScript, Express, Supabase, PostgreSQL, and Tailwind CSS. Authentication, organization structure management, and relational employee schemas are implemented; payroll period/compensation workflows are partially implemented; automated payslip/statutory modules are planned.
+
+[Personal Open-Source Projects]
+4. JSON Kit (Developer Tools, Personal Open-Source PWA at github.com/jKyle08/jk-json-studio): Local-first, zero-persistence JSON workspace with Monaco Editor, virtualized Tree/Table views, JSON Diff, Ajv Draft 2020-12 Schema validator, YAML/CSV/XML converters, TypeScript/C#/Java code generator, mock data generator.
+5. AmortiFlow (Personal Open-Source Project at github.com/jKyle08/amortiflow): Loan amortization and prepayment simulation app with multi-tier extra principal strategies, lump-sum scheduling, Chart.js analytics, CSV/PDF export.
+
+[Website Demonstrations — Sample Portfolio Websites]
+6. Verde Court Club (Website Demonstration, https://splendorous-tanuki-3f5cd4.netlify.app/): Sample pickleball club showcase and hourly court booking web app built with React, Vite, React Router, Tailwind CSS, and Framer Motion featuring 4 court environments, Asia/Manila slot scheduling, automatic Off-Peak/Prime mixed-rate pricing, gear rentals, and WhatsApp/email handoff.
+7. Balai Narra Resort & Sanctuary (Website Demonstration, https://jk-resort-booking.netlify.app/): Sample luxury eco-resort showcase and inquiry-first direct booking web app built with React, Vite, React Router, Tailwind CSS, and Framer Motion featuring multi-criteria accommodation filtering, a 3-step stay inquiry and pricing calculator with WhatsApp/email handoff, and a filterable gallery lightbox.
+8. JK Collection (Website Demonstration, https://jk-collection-starter.netlify.app/): Sample merchandise and contemporary streetwear showcase built with React, TypeScript, Vite, and Tailwind CSS featuring curated collections, editorial lookbooks, and adaptive dark/light theming.
+9. Casa Gather Rentals (Website Demonstration, https://jkeventrental.netlify.app/): Sample event furniture and equipment rental showcase and quote builder web app built with React, Vite, React Router, Tailwind CSS, and Framer Motion featuring 4 turnkey guest packages, 14 à la carte catalog items across 6 categories, a 3-step multi-day quote builder with delivery tiers, a filterable gallery lightbox, and WhatsApp/email handoff.
+10. Lakbay Motors (Website Demonstration, https://jk-car-rental.netlify.app/): Sample Philippine car rental and chauffeur fleet showcase and booking web app for Makati & NAIA built with React, Vite, React Router, Tailwind CSS, and Framer Motion featuring 6 automatic fleet models across 4 classes, a 3-step instant rate estimator with self-drive or chauffeur pricing, multi-day discounts, handover hubs, printable booking vouchers, and WhatsApp/email dispatch.
 
 VERIFIED TECHNOLOGIES:
-- Backend: ASP.NET Core, ASP.NET MVC, Spring Boot, NestJS, Node.js
-- Frontend: React, Next.js, JavaScript, TypeScript, HTML, CSS, Tailwind CSS
-- Database: SQL Server, PostgreSQL, MySQL, Supabase
-- Tools & Infrastructure: Docker, Git, REST APIs, GitHub, Netlify
+- Backend Engineering: C#, ASP.NET Core, ASP.NET MVC, Java, Spring Boot, NestJS, Node.js
+- Frontend Engineering: React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS
+- Database Engineering: SQL Server, PostgreSQL, MySQL, Supabase
+- Integration & Infrastructure: REST APIs, Docker, Git, GitHub, Netlify
 
 SERVICES:
 Custom Software Development, Backend and API Development, Enterprise Application Development, Web Application Development, Database Design and Integration, System Enhancement and Maintenance.
@@ -308,10 +321,18 @@ function serverFallbackAnswer(message: string): { reply: string; actions: string
     };
   }
 
+  if (/(own|owner|ownership|his\s+own|does\s+he\s+own|who\s+owns)/.test(q) && /(scohis|one health|eulap|erp)/.test(q)) {
+    return {
+      reply:
+        'John Kyle does not own SCOHIS or Eulap Enterprise ERP. SCOHIS belongs to the Provincial Capitol of South Cotabato (where he contributes as a Computer Programmer, having started under Job Order Employment before transitioning to a Regular Plantilla Appointment), and Eulap Enterprise ERP belongs to Eulap (where he contributed as Computer Programmer II). PayPulse is his independent software product, JSON Kit and AmortiFlow are his personal open-source projects, and his five booking/showcase sites are website demonstrations.',
+      actions: ['open_projects', 'open_experience'],
+    };
+  }
+
   if (/(one health|scohis|south cotabato|uhc|silab)/.test(q)) {
     return {
       reply:
-        'The South Cotabato One Health Information System (SCOHIS) is an enterprise health information system John Kyle develops at the Provincial Capitol of South Cotabato. Modules include Central Supply, Request Slip, Stock Adjustment, Inventory Transfer, Inventory Reports, ER Triage, Patient Registration, Patient Registry, Referral routing, and facility/department transfers.',
+        'The South Cotabato One Health Information System (SCOHIS) is an enterprise health information system of the Provincial Capitol of South Cotabato—John Kyle does not own it, and contributes as a Computer Programmer (Job Order → Regular Plantilla Appointment, October 2024 – Present) on the provincial development team. His contributions include Central Supply, Request Slip, Stock Adjustment, Inventory Transfer, Inventory Reports, ER Triage, Patient Registration, Patient Registry, Referral routing, and facility/department transfers.',
       actions: ['open_projects', 'open_experience'],
     };
   }
@@ -323,19 +344,19 @@ function serverFallbackAnswer(message: string): { reply: string; actions: string
   ) {
     return {
       reply:
-        'John Kyle works with:\n• Backend: ASP.NET Core, ASP.NET MVC, Spring Boot, NestJS, Node.js\n• Frontend: React, Next.js, JavaScript, TypeScript, HTML, CSS, Tailwind CSS\n• Database: SQL Server, PostgreSQL, MySQL, Supabase\n• Tools & Infrastructure: Docker, Git, REST APIs, GitHub, Netlify',
+        'John Kyle works with:\n• Backend Engineering: C#, ASP.NET Core, ASP.NET MVC, Java, Spring Boot, NestJS, Node.js\n• Frontend Engineering: React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS\n• Database Engineering: SQL Server, PostgreSQL, MySQL, Supabase\n• Integration & Infrastructure: REST APIs, Docker, Git, GitHub, Netlify',
       actions: ['open_about', 'open_projects'],
     };
   }
 
   if (
-    /(current\s+(position|role|job)|government\s+employment|job\s+order|experience|career|eulap|lariosa|capitol|position|employment)/.test(
+    /(current\s+(position|role|job)|government\s+employment|job\s+order|plantilla|experience|career|eulap|lariosa|capitol|position|employment)/.test(
       q
     )
   ) {
     return {
       reply:
-        'John Kyle is currently a Computer Programmer (Job Order Employment, October 2024 – Present) at the Provincial Capitol of South Cotabato. Previously he worked as Computer Programmer II at Eulap (September 2021 – September 2024) and IT Staff at Lariosa Clinic & Hospital Inc. (July 2019 – November 2020).',
+        'John Kyle is currently a Computer Programmer at the Provincial Capitol of South Cotabato (October 2024 – Present), having started under Job Order Employment before transitioning to a Regular Plantilla Appointment. Previously he worked as Computer Programmer II at Eulap (September 2021 – September 2024) and IT Staff at Lariosa Clinic & Hospital Inc. (July 2019 – November 2020).',
       actions: ['open_experience', 'open_resume'],
     };
   }
@@ -364,10 +385,10 @@ function serverFallbackAnswer(message: string): { reply: string; actions: string
     };
   }
 
-  if (/(enterprise|project|portfolio|built|system)/.test(q)) {
+  if (/(enterprise|project|portfolio|built|system|contribut)/.test(q)) {
     return {
       reply:
-        'John Kyle has worked on the South Cotabato One Health Information System, Eulap Enterprise ERP, PayPulse, JSON Kit, AmortiFlow, Verde Court Club (sample pickleball court booking website), Balai Narra Resort & Sanctuary (sample resort booking website), and JK Collection (sample merch website).',
+        'John Kyle’s work is organized into clear categories:\n• Professional Employment / Team Contributions (not owned by John Kyle): South Cotabato One Health Information System (SCOHIS) at the Provincial Capitol of South Cotabato, and Eulap Enterprise ERP at Eulap.\n• Independent Software Product: PayPulse (pre-production payroll & organization management app).\n• Personal Open-Source Projects: JSON Kit and AmortiFlow.\n• Website Demonstrations: Casa Gather Rentals, Verde Court Club, Balai Narra Resort & Sanctuary, JK Collection, and Lakbay Motors.',
       actions: ['open_projects', 'open_experience'],
     };
   }

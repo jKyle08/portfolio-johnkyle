@@ -95,11 +95,20 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
     };
   }
 
+  // 2.5. Ownership / Attribution Clarification (SCOHIS & Eulap ERP)
+  if (/(own|owner|ownership|his\s+own|does\s+he\s+own|did\s+he\s+create|who\s+owns)/.test(q) && /(scohis|one health|eulap|erp)/.test(q)) {
+    return {
+      reply:
+        'John Kyle does not own SCOHIS or Eulap Enterprise ERP.\n• SCOHIS (South Cotabato One Health Information System) belongs to the Provincial Capitol of South Cotabato, where John Kyle contributes as a Computer Programmer (Job Order → Regular Plantilla Appointment, October 2024 – Present) on the provincial development team.\n• Eulap Enterprise ERP belongs to Eulap, where John Kyle contributed as Computer Programmer II (Sept 2021 – Sept 2024) as part of the engineering team.\n\nBy contrast, PayPulse is his independent software product in active development, JSON Kit and AmortiFlow are his personal open-source projects, and Casa Gather Rentals, Verde Court Club, Balai Narra Resort & Sanctuary, JK Collection, and Lakbay Motors are website demonstrations he built.',
+      actions: pickActions(['open_projects', 'open_experience']),
+    };
+  }
+
   // 3. Specific Projects
   if (/(one health|scohis|south cotabato|uhc|silab|health information)/.test(q)) {
     return {
       reply:
-        'The South Cotabato One Health Information System (SCOHIS) is an enterprise health information system John Kyle works on at the Provincial Capitol of South Cotabato. Known modules include Central Supply, Request Slip, Stock Adjustment, Inventory Transfer, Inventory Reports, ER Triage, Patient Registration, Patient Registry, Referral and patient routing, and facility/department transfer workflows. It uses C#, ASP.NET Core / MVC, SQL Server, REST APIs, and Crystal Reports, and is evolving toward API-ready interoperability aligned with UHC and UP Manila SILab standards.',
+        'The South Cotabato One Health Information System (SCOHIS) is an enterprise health information platform of the Provincial Capitol of South Cotabato—John Kyle does not own SCOHIS, and contributes to it as a Computer Programmer (Job Order → Regular Plantilla Appointment, October 2024 – Present) on the provincial development team. His contributions cover Central Supply (Request Slip, Stock Adjustment, Inventory Transfer, Inventory Reports), ER Triage, Patient Registration, Patient Registry, Referral routing, and facility/department transfers using C#, ASP.NET Core API, ASP.NET MVC/Razor, EF Core, SQL Server, REST APIs, and Crystal Reports, aligned with UHC and UP Manila SILab interoperability standards.',
       actions: pickActions(['open_projects', 'open_experience']),
     };
   }
@@ -107,8 +116,24 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
   if (/(eulap|erp)/.test(q)) {
     return {
       reply:
-        'At Eulap (September 2021 – September 2024), John Kyle worked as a Computer Programmer II on the Eulap Enterprise ERP suite using Java, Spring Boot, Hibernate / JPA, JSP, MySQL, JasperReports, and Bootstrap. Verified modules he contributed to include Financial Accounting, Trucking & Inventory Management, HRIS, School Management Systems, and Loan Management.',
+        'Eulap Enterprise ERP is a commercial multi-tenant ERP suite owned by Eulap—John Kyle does not own it, and contributed to it as Computer Programmer II (September 2021 – September 2024) on the development team. Using Java, Spring Boot, Hibernate / JPA, JSP, MySQL, JasperReports, and Bootstrap, he contributed to Financial Accounting, Trucking & Inventory Management, HRIS, School Management Systems, and Loan Management modules.',
       actions: pickActions(['open_projects', 'open_experience']),
+    };
+  }
+
+  if (/(independent|personal\s+project|open\s*source|side\s+project)/.test(q)) {
+    return {
+      reply:
+        'John Kyle’s independent and personal work includes:\n• Independent Software Product: PayPulse — a payroll and organization management web app in active pre-production development (React 19, TypeScript, Express, Supabase, PostgreSQL, Tailwind CSS).\n• Personal Open-Source Projects: JSON Kit (local-first, offline-ready JSON workspace PWA) and AmortiFlow (loan amortization and prepayment simulator).\n• Website Demonstrations: Casa Gather Rentals, Verde Court Club, Balai Narra Resort & Sanctuary, JK Collection, and Lakbay Motors.',
+      actions: pickActions(['open_projects']),
+    };
+  }
+
+  if (/(website\s+demo|demonstration|sample\s+website|showcase|booking\s+website)/.test(q)) {
+    return {
+      reply:
+        'John Kyle has built five interactive website demonstrations showcasing booking flows and modern frontend UX: Casa Gather Rentals (event rentals & quote builder), Verde Court Club (pickleball court booking), Balai Narra Resort & Sanctuary (eco-resort direct booking), JK Collection (streetwear merchandise showcase), and Lakbay Motors (car rental & chauffeur fleet booking). These are portfolio website demonstrations, separate from his enterprise employment contributions.',
+      actions: pickActions(['open_projects']),
     };
   }
 
@@ -164,7 +189,7 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
     }
     return {
       reply:
-        'PayPulse is a payroll and organization management platform. Detailed case-study specifics beyond its core domain are currently marked as pending verification in the portfolio.',
+        'PayPulse is an independently developed payroll and organization management web application currently in active pre-production development. Built with React 19, TypeScript, Express, Supabase, PostgreSQL, and Tailwind CSS, it has authentication, organization structure management, and relational employee schemas implemented, payroll period/compensation workflows partially implemented, and automated payslip/statutory modules planned.',
       actions: pickActions(['open_projects', 'open_contact']),
     };
   }
@@ -177,16 +202,16 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
   ) {
     return {
       reply:
-        'John Kyle works across:\n• Backend: ASP.NET Core, ASP.NET MVC, Spring Boot, NestJS, Node.js\n• Frontend: React, Next.js, JavaScript, TypeScript, HTML, CSS, Tailwind CSS\n• Database: SQL Server, PostgreSQL, MySQL, Supabase\n• Tools & Infrastructure: Docker, Git, REST APIs, GitHub, Netlify',
+        'John Kyle works across:\n• Backend Engineering: C#, ASP.NET Core, ASP.NET MVC, Java, Spring Boot, NestJS, Node.js\n• Frontend Engineering: React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS\n• Database Engineering: SQL Server, PostgreSQL, MySQL, Supabase\n• Integration & Infrastructure: REST APIs, Docker, Git, GitHub, Netlify',
       actions: pickActions(['open_about', 'open_projects']),
     };
   }
 
-  // 5. Current Position & Job Order Employment
-  if (/(current\s+(position|role|job)|government\s+employment|job\s+order|when did he start)/.test(q)) {
+  // 5. Current Position & Government Employment
+  if (/(current\s+(position|role|job)|government\s+employment|job\s+order|plantilla|when did he start)/.test(q)) {
     return {
       reply:
-        'John Kyle is currently a Computer Programmer under Job Order Employment at the Provincial Capitol of South Cotabato (October 2024 – Present), working on the South Cotabato One Health Information System.',
+        'John Kyle is currently a Computer Programmer at the Provincial Capitol of South Cotabato (October 2024 – Present). He started under Job Order Employment and transitioned to a Regular Plantilla Appointment, working on the South Cotabato One Health Information System (SCOHIS).',
       actions: pickActions(['open_experience', 'open_resume']),
     };
   }
@@ -195,7 +220,7 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
   if (/(experience|career|background|history|capitol|lariosa|job|role|position|employment|education|degree|university)/.test(q)) {
     return {
       reply:
-        'John Kyle Lastimosa holds a BS in Information Technology (Major in Database Management) from Mindanao State University – General Santos City (2015–2019). His professional experience includes:\n• Provincial Capitol of South Cotabato — Computer Programmer (Job Order Employment, Oct 2024 – Present)\n• Eulap — Computer Programmer II (Sept 2021 – Sept 2024)\n• Lariosa Clinic & Hospital Inc. — IT Staff (July 2019 – Nov 2020)',
+        'John Kyle Lastimosa holds a BS in Information Technology (Major in Database Management) from Mindanao State University – General Santos City (August 2015 – June 2019). His professional experience includes:\n• Provincial Capitol of South Cotabato — Computer Programmer (Job Order → Regular Plantilla, Oct 2024 – Present)\n• Eulap — Computer Programmer II (Sept 2021 – Sept 2024)\n• Lariosa Clinic & Hospital Inc. — IT Staff (July 2019 – Nov 2020)',
       actions: pickActions(['open_experience', 'open_resume']),
     };
   }
@@ -227,10 +252,10 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
   }
 
   // 10. General Projects Overview
-  if (/(enterprise|project|portfolio|built|developed|systems)/.test(q)) {
+  if (/(enterprise|project|portfolio|built|developed|systems|contribut)/.test(q)) {
     return {
       reply:
-        'John Kyle has worked on enterprise systems including the South Cotabato One Health Information System (enterprise healthcare), Eulap Enterprise ERP (multi-tenant business suite), and PayPulse (payroll and organization management), plus live websites like Lakbay Motors (car rental & chauffeur booking), Casa Gather Rentals (event equipment rentals & quote builder), Verde Court Club (pickleball court booking), Balai Narra Resort & Sanctuary (resort booking), and JK Collection (streetwear merch), as well as open-source tools like JSON Kit and AmortiFlow.',
+        'John Kyle’s work spans distinct categories:\n• Professional Employment / Team Contributions (not personally owned): South Cotabato One Health Information System (SCOHIS) at the Provincial Capitol of South Cotabato, and Eulap Enterprise ERP at Eulap.\n• Independent Software Product: PayPulse (payroll & organization management web app in active pre-production development).\n• Personal Open-Source Projects: JSON Kit (local-first JSON workspace PWA) and AmortiFlow (loan amortization simulator).\n• Website Demonstrations: Casa Gather Rentals, Verde Court Club, Balai Narra Resort & Sanctuary, JK Collection, and Lakbay Motors.',
       actions: pickActions(['open_projects', 'open_experience']),
     };
   }

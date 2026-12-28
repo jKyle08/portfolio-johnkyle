@@ -2,12 +2,13 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, Home } from 'lucide-react';
 import { useDocumentMeta } from '@/hooks/useDocumentMeta';
 import { buttonClasses } from '@/components/ui/Button';
+import { PageTransition } from '@/components/motion/MotionPrimitives';
 
 export function NotFoundPage() {
   useDocumentMeta('Page Not Found | JKO Tech');
 
   return (
-    <div className="mx-auto flex min-h-[65vh] max-w-xl flex-col items-center justify-center px-4 text-center space-y-5">
+    <PageTransition className="mx-auto flex min-h-[65vh] max-w-xl flex-col items-center justify-center px-4 text-center space-y-5">
       <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent)]">
         Error 404
       </p>
@@ -27,6 +28,6 @@ export function NotFoundPage() {
           Explore Projects
         </Link>
       </div>
-    </div>
+    </PageTransition>
   );
 }

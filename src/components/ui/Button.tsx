@@ -32,7 +32,7 @@ export function buttonClasses(
   className?: string
 ) {
   return cn(
-    'inline-flex items-center justify-center font-medium transition-all duration-150 cursor-pointer disabled:opacity-50 disabled:pointer-events-none select-none',
+    'inline-flex items-center justify-center font-medium transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 cursor-pointer disabled:opacity-50 disabled:pointer-events-none select-none',
     variantClasses[variant],
     sizeClasses[size],
     className

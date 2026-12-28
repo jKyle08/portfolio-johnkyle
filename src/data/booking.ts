@@ -7,7 +7,7 @@ export const meetingTypes: MeetingType[] = [
     id: 'career-discussion',
     slug: 'career-discussion',
     title: 'Career Discussion',
-    duration: '30 min',
+    duration: '30 minutes',
     audience: 'Recruiters & Engineering Managers',
     description:
       'Discuss software engineering opportunities, backend or full-stack roles, team fit, and technical background.',
@@ -21,7 +21,7 @@ export const meetingTypes: MeetingType[] = [
     id: 'technical-consultation',
     slug: 'technical-consultation',
     title: 'Technical Consultation',
-    duration: '45 min',
+    duration: '45 minutes',
     audience: 'Founders, Product Owners & Engineers',
     description:
       'Review an existing system, database schema, API integration, or architectural challenge and explore practical next steps.',
@@ -35,7 +35,7 @@ export const meetingTypes: MeetingType[] = [
     id: 'project-discovery',
     slug: 'project-discovery',
     title: 'Project Discovery',
-    duration: '45 min',
+    duration: '45 minutes',
     audience: 'Prospective Clients & Organizations',
     description:
       'Walk through a new application idea, operational workflow, or system requirement to align on scope and feasibility.',
@@ -49,7 +49,7 @@ export const meetingTypes: MeetingType[] = [
     id: 'software-dev-consultation',
     slug: 'software-development-consultation',
     title: 'Software Development Consultation',
-    duration: '60 min',
+    duration: '60 minutes',
     audience: 'Enterprise Teams & Technical Collaborators',
     description:
       'In-depth discussion on enterprise application development, system enhancements, or ongoing engineering collaboration.',

@@ -8,7 +8,8 @@ import { Reveal, PageTransition } from '@/components/motion/MotionPrimitives';
 export function AssistantPage() {
   useDocumentMeta(
     'JK AI Assistant | JKO Tech — Interactive Voice & Text Guide',
-    'Talk or chat with JK, the interactive voice and text AI assistant for JKO Tech. Explore John Kyle Lastimosa’s engineering experience, projects, skills, and services.'
+    'Talk or chat with JK, the interactive voice and text AI assistant for JKO Tech. Explore John Kyle Lastimosa’s engineering experience, projects, skills, and services.',
+    '/ai'
   );
 
   const [searchParams] = useSearchParams();
@@ -28,7 +29,7 @@ export function AssistantPage() {
               Back to Portfolio
             </Link>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Link to="/projects" className={buttonClasses('ghost', 'sm')}>
                 <FolderKanban className="h-3.5 w-3.5" />
                 Projects

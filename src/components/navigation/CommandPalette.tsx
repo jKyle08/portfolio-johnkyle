@@ -37,6 +37,7 @@ export function CommandPalette() {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const listRef = useRef<HTMLDivElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
   const commands = useMemo<CommandItem[]>(() => {
@@ -116,6 +117,16 @@ export function CommandPalette() {
 
   useEffect(() => {
     if (!commandPaletteOpen) return;
+    const activeItem = filtered[selectedIndex];
+    if (!activeItem) return;
+    const optionEl = listRef.current?.querySelector<HTMLElement>(
+      `#cmd-option-${activeItem.id}`
+    );
+    optionEl?.scrollIntoView({ block: 'nearest' });
+  }, [commandPaletteOpen, filtered, selectedIndex]);
+
+  useEffect(() => {
+    if (!commandPaletteOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -152,10 +163,16 @@ export function CommandPalette() {
       <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] shadow-[var(--shadow-elevated)]">
         {/* Search Input */}
         <div className="flex items-center gap-3 border-b border-[var(--border-subtle)] px-4 py-3.5">
-          <Search className="h-4 w-4 text-[var(--accent)] shrink-0" />
+          <Search aria-hidden="true" className="h-4 w-4 text-[var(--accent)] shrink-0" />
           <input
             ref={inputRef}
             type="text"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="command-palette-listbox"
+            aria-activedescendant={
+              filtered[selectedIndex] ? `cmd-option-${filtered[selectedIndex].id}` : undefined
+            }
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Jump to page, project, or action..."
@@ -168,7 +185,12 @@ export function CommandPalette() {
         </div>
 
         {/* Command List */}
-        <div className="max-h-80 overflow-y-auto p-2" role="listbox">
+        <div
+          ref={listRef}
+          id="command-palette-listbox"
+          className="max-h-80 overflow-y-auto p-2"
+          role="listbox"
+        >
           {filtered.length === 0 ? (
             <div className="py-10 text-center text-sm text-[var(--text-muted)]">
               No matching commands for &ldquo;{query}&rdquo;.
@@ -180,6 +202,7 @@ export function CommandPalette() {
               return (
                 <button
                   key={item.id}
+                  id={`cmd-option-${item.id}`}
                   type="button"
                   role="option"
                   aria-selected={active}
@@ -194,6 +217,7 @@ export function CommandPalette() {
                 >
                   <span className="flex items-center gap-3 min-w-0">
                     <Icon
+                      aria-hidden="true"
                       className={cn(
                         'h-4 w-4 shrink-0',
                         active ? 'text-[var(--accent)]' : 'text-[var(--text-muted)]'

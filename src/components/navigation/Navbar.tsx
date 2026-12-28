@@ -7,7 +7,7 @@ import {
   Sun,
   Moon,
   Sparkles,
-  Calendar,
+  FileText,
   Search,
 } from 'lucide-react';
 import { useTheme } from '@/hooks/useTheme';
@@ -35,6 +35,7 @@ export function Navbar() {
   const location = useLocation();
 
   const isAiRoute = location.pathname === '/ai' || location.pathname === '/assistant';
+  const isResumeRoute = location.pathname === '/resume';
 
   useEffect(() => {
     setMobileOpen(false);
@@ -83,6 +84,9 @@ export function Navbar() {
             <img
               src={profileData.monogramUrl}
               alt="JKO Tech logo"
+              width={24}
+              height={24}
+              decoding="async"
               className={cn(
                 'h-full w-full object-contain transition-transform duration-200 group-hover:scale-105',
                 theme === 'dark' && 'invert'
@@ -147,6 +151,7 @@ export function Navbar() {
           <Link
             to="/ai"
             aria-label="Open JK AI Assistant"
+            aria-current={isAiRoute ? 'page' : undefined}
             className={cn(
               'inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 text-xs font-medium transition-colors',
               isAiRoute
@@ -180,11 +185,16 @@ export function Navbar() {
           </button>
 
           <Link
-            to="/book"
-            className={cn(buttonClasses('primary', 'sm'), 'hidden sm:inline-flex')}
+            to="/resume"
+            aria-label="View Resume"
+            aria-current={isResumeRoute ? 'page' : undefined}
+            className={cn(
+              buttonClasses(isResumeRoute ? 'primary' : 'secondary', 'sm'),
+              'hidden sm:inline-flex'
+            )}
           >
-            <Calendar className="h-3.5 w-3.5" />
-            <span>Book a Consultation</span>
+            <FileText className="h-3.5 w-3.5" />
+            <span>Resume</span>
           </Link>
 
           <button
@@ -192,6 +202,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((p) => !p)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
             className="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--nested)] text-[var(--text-primary)] cursor-pointer"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -203,6 +214,7 @@ export function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-nav-drawer"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
@@ -231,9 +243,9 @@ export function Navbar() {
               </nav>
 
               <div className="mt-4 pt-4 border-t border-[var(--border-subtle)] flex flex-col gap-2">
-                <Link to="/book" className={cn(buttonClasses('primary', 'md'), 'w-full')}>
-                  <Calendar className="h-4 w-4" />
-                  Book a Consultation
+                <Link to="/resume" className={cn(buttonClasses('primary', 'md'), 'w-full')}>
+                  <FileText className="h-4 w-4" />
+                  View Resume
                 </Link>
                 <div className="grid grid-cols-2 gap-2">
                   <Link
@@ -241,7 +253,7 @@ export function Navbar() {
                     className={cn(buttonClasses('outline', 'sm'), 'w-full')}
                   >
                     <Sparkles className="h-3.5 w-3.5" />
-                    Talk to JK
+                    JK AI
                   </Link>
                   <button
                     type="button"

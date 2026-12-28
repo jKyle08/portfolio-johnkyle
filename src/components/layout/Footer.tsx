@@ -2,9 +2,11 @@ import { Link } from 'react-router-dom';
 import { Github, Linkedin, Mail, Sparkles, ArrowUpRight } from 'lucide-react';
 import { profileData } from '@/data/profile';
 import { useTheme } from '@/hooks/useTheme';
+import { useUIState } from '@/hooks/useUIState';
 
 export function Footer() {
   const { theme } = useTheme();
+  const { openCommandPalette } = useUIState();
   const year = new Date().getFullYear();
 
   return (
@@ -17,6 +19,10 @@ export function Footer() {
               <img
                 src={theme === 'dark' ? profileData.logoDarkUrl : profileData.logoLightUrl}
                 alt="JKO Tech"
+                width={140}
+                height={56}
+                loading="lazy"
+                decoding="async"
                 className="h-14 w-auto object-contain transition-opacity group-hover:opacity-90"
               />
             </Link>
@@ -119,8 +125,19 @@ export function Footer() {
           <p>
             © {year} {profileData.brand} · {profileData.fullName}. All rights reserved.
           </p>
-          <p className="font-mono">
-            {profileData.location} · Press <kbd className="rounded border border-[var(--border-subtle)] px-1.5 py-0.5 text-[10px]">Ctrl+K</kbd>
+          <p className="font-mono flex flex-wrap items-center gap-1.5">
+            <span>{profileData.location}</span>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={openCommandPalette}
+              className="inline-flex items-center gap-1.5 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            >
+              <span>Quick Search</span>
+              <kbd className="rounded border border-[var(--border-subtle)] bg-[var(--nested)] px-1.5 py-0.5 text-[10px]">
+                Ctrl+K
+              </kbd>
+            </button>
           </p>
         </div>
       </div>

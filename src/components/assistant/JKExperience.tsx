@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useReducedMotion } from 'framer-motion';
 import {
   Mic,
   MicOff,
@@ -15,6 +16,8 @@ import {
   FolderKanban,
   Briefcase,
   Mail,
+  FileText,
+  Calendar,
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
@@ -32,11 +35,14 @@ interface JKExperienceProps {
 const PORTFOLIO_SHORTCUTS = [
   { label: 'Featured Projects', to: '/projects', icon: FolderKanban },
   { label: 'Career Timeline', to: '/experience', icon: Briefcase },
+  { label: 'Resume / CV', to: '/resume', icon: FileText },
+  { label: 'Book a Consultation', to: '/book', icon: Calendar },
   { label: 'Contact & Inquiry', to: '/contact', icon: Mail },
 ];
 
 export function JKExperience({ initialPrompt }: JKExperienceProps) {
   const navigate = useNavigate();
+  const prefersReduced = useReducedMotion();
   const {
     messages,
     isThinking,
@@ -87,9 +93,9 @@ export function JKExperience({ initialPrompt }: JKExperienceProps) {
   useEffect(() => {
     const el = feedRef.current;
     if (el && shouldAutoScrollRef.current) {
-      el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+      el.scrollTo({ top: el.scrollHeight, behavior: prefersReduced ? 'auto' : 'smooth' });
     }
-  }, [messages, isThinking]);
+  }, [messages, isThinking, prefersReduced]);
 
   const handleTextSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -125,7 +131,7 @@ export function JKExperience({ initialPrompt }: JKExperienceProps) {
                       : visualState === 'disconnected' || visualState === 'muted'
                         ? 'bg-[var(--text-muted)]'
                         : 'bg-[var(--accent)]',
-                  (isListening || isSpeaking) && 'animate-pulse'
+                  (isListening || isSpeaking || isThinking) && 'animate-pulse motion-reduce:animate-none'
                 )}
               />
               <span
@@ -133,9 +139,9 @@ export function JKExperience({ initialPrompt }: JKExperienceProps) {
                 aria-live="polite"
                 className={cn(
                   visualState === 'error'
-                    ? 'text-rose-500'
+                    ? 'text-rose-600 dark:text-rose-400'
                     : visualState === 'permission-denied'
-                      ? 'text-amber-500'
+                      ? 'text-amber-600 dark:text-amber-400'
                       : visualState === 'disconnected' || visualState === 'muted'
                         ? 'text-[var(--text-muted)]'
                         : 'text-[var(--accent)]'
@@ -149,6 +155,7 @@ export function JKExperience({ initialPrompt }: JKExperienceProps) {
             <div className="my-6 flex flex-col items-center">
               <button
                 type="button"
+                disabled={isThinking}
                 onClick={() => handlePrimaryVoiceAction(() => inputRef.current?.focus())}
                 aria-label={
                   isListening
@@ -159,14 +166,14 @@ export function JKExperience({ initialPrompt }: JKExperienceProps) {
                         ? 'Talk to JK using microphone'
                         : 'Type a question for JK'
                 }
-                className="rounded-full p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                className="rounded-full p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] cursor-pointer transition-transform hover:scale-[1.02] active:scale-[0.98] disabled:cursor-wait"
               >
                 <JKOrb state={visualState} size="xl" />
               </button>
 
               {/* State Feedback Line */}
               <div className="mt-4 min-h-[1.5rem] flex items-center justify-center">
-                {isListening ? (
+                {isListening || isSpeaking ? (
                   <div className="flex items-center gap-1.5" aria-hidden="true">
                     {[0, 1, 2, 3, 4, 5, 6].map((i) => (
                       <span
@@ -175,7 +182,7 @@ export function JKExperience({ initialPrompt }: JKExperienceProps) {
                         style={{
                           height: i % 2 === 0 ? '14px' : '22px',
                           animationDelay: `${i * 80}ms`,
-                          animationDuration: '0.8s',
+                          animationDuration: isListening ? '0.8s' : '1.05s',
                         }}
                       />
                     ))}
@@ -184,13 +191,21 @@ export function JKExperience({ initialPrompt }: JKExperienceProps) {
                   <p className="font-mono text-xs tracking-wider text-[var(--accent)]">
                     Processing your question...
                   </p>
-                ) : isSpeaking ? (
-                  <p className="font-mono text-xs tracking-wider text-[var(--accent)]">
-                    JK is speaking...
-                  </p>
                 ) : permissionDenied ? (
-                  <p className="text-xs text-amber-500">
+                  <p className="text-xs text-amber-600 dark:text-amber-400">
                     Microphone access blocked — text chat is active.
+                  </p>
+                ) : visualState === 'error' ? (
+                  <p className="text-xs text-rose-600 dark:text-rose-400">
+                    Request interrupted — retry or type another question.
+                  </p>
+                ) : visualState === 'disconnected' ? (
+                  <p className="text-xs text-[var(--text-muted)]">
+                    Offline — reconnect or continue browsing the portfolio.
+                  </p>
+                ) : visualState === 'muted' ? (
+                  <p className="text-xs text-[var(--text-muted)]">
+                    Voice replies muted — tap Voice On to enable audio output.
                   </p>
                 ) : (
                   <p className="text-xs text-[var(--text-muted)]">
@@ -232,6 +247,7 @@ export function JKExperience({ initialPrompt }: JKExperienceProps) {
                   variant="secondary"
                   size="md"
                   onClick={toggleVoiceReplies}
+                  aria-pressed={voiceRepliesEnabled}
                   aria-label={voiceRepliesEnabled ? 'Mute spoken replies' : 'Unmute spoken replies'}
                   title={voiceRepliesEnabled ? 'Spoken replies on' : 'Spoken replies muted'}
                 >
@@ -258,18 +274,24 @@ export function JKExperience({ initialPrompt }: JKExperienceProps) {
             type="button"
             onClick={() => setMobilePanelOpen((p) => !p)}
             aria-expanded={mobilePanelOpen}
-            className="flex w-full items-center justify-between text-left lg:pointer-events-none"
+            aria-controls="jk-topics-panel"
+            className="flex w-full items-center justify-between text-left lg:hidden cursor-pointer"
           >
             <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent)]">
-              <Sparkles className="h-3.5 w-3.5" />
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
               Suggested Topics &amp; Shortcuts
             </span>
-            <span className="lg:hidden text-[var(--text-muted)]">
+            <span className="text-[var(--text-muted)]">
               {mobilePanelOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
             </span>
           </button>
 
-          <div className={cn('mt-4 space-y-5', !mobilePanelOpen && 'hidden lg:block')}>
+          <div className="hidden lg:flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[var(--accent)]">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Suggested Topics &amp; Shortcuts</span>
+          </div>
+
+          <div id="jk-topics-panel" className={cn('mt-4 space-y-5', !mobilePanelOpen && 'hidden lg:block')}>
             <div className="space-y-2">
               <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
                 Ask JK
@@ -355,9 +377,12 @@ export function JKExperience({ initialPrompt }: JKExperienceProps) {
           >
             <div className="flex items-start gap-2.5">
               <AlertCircle
+                aria-hidden="true"
                 className={cn(
                   'h-4 w-4 shrink-0 mt-0.5',
-                  permissionDenied ? 'text-amber-500' : 'text-rose-500'
+                  permissionDenied
+                    ? 'text-amber-600 dark:text-amber-400'
+                    : 'text-rose-600 dark:text-rose-400'
                 )}
               />
               <span>{errorMessage || voiceError}</span>
@@ -451,7 +476,7 @@ export function JKExperience({ initialPrompt }: JKExperienceProps) {
               <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)] mb-2">
                 {assistantConfig.displayName} · Processing
               </p>
-              <div className="space-y-2 animate-pulse">
+              <div className="space-y-2 animate-pulse motion-reduce:animate-none">
                 <div className="h-3.5 w-3/4 rounded bg-[var(--elevated)]" />
                 <div className="h-3.5 w-1/2 rounded bg-[var(--elevated)]" />
               </div>

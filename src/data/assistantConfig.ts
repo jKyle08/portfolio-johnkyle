@@ -15,12 +15,12 @@ export const assistantConfig = {
   maxMessageLength: 500,
   suggestedQuestions: [
     'What technologies does John Kyle work with?',
-    'Tell me about his experience.',
-    'What enterprise systems has he developed?',
+    'Tell me about his professional experience.',
+    'What enterprise systems has he contributed to?',
     'Tell me about the South Cotabato One Health Information System.',
+    'What independent and personal projects has he built?',
     'What services does he offer?',
-    'How can I contact him?',
-    'Can I schedule a consultation?',
+    'How can I contact him or schedule a consultation?',
   ],
 } as const;
 

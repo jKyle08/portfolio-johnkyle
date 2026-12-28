@@ -41,7 +41,7 @@ const NotFoundPage = lazy(() =>
 function RouteFallback() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
-      <div className="space-y-4 animate-pulse">
+      <div className="space-y-4 animate-pulse motion-reduce:animate-none">
         <div className="h-4 w-28 rounded bg-[var(--elevated)]" />
         <div className="h-9 w-72 rounded bg-[var(--elevated)]" />
         <div className="h-4 w-full max-w-xl rounded bg-[var(--nested)]" />

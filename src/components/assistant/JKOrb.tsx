@@ -154,13 +154,13 @@ export function JKOrb({ state = 'idle', size = 'md', className }: JKOrbProps) {
             ))}
           </span>
         ) : (size === 'lg' || size === 'xl') && isPermissionDenied ? (
-          <MicOff className="h-6 w-6 text-amber-500" />
+          <MicOff className="h-6 w-6 text-amber-600 dark:text-amber-400" />
         ) : (size === 'lg' || size === 'xl') && isDisconnected ? (
           <WifiOff className="h-6 w-6 text-[var(--text-muted)]" />
         ) : (size === 'lg' || size === 'xl') && isMuted ? (
           <VolumeX className="h-6 w-6 text-[var(--text-muted)]" />
         ) : (size === 'lg' || size === 'xl') && isError ? (
-          <AlertTriangle className="h-6 w-6 text-rose-500" />
+          <AlertTriangle className="h-6 w-6 text-rose-600 dark:text-rose-400" />
         ) : (
           <span
             className={cn(

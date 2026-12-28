@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useReducedMotion } from 'framer-motion';
 import {
   Mic,
   MicOff,
@@ -28,6 +29,7 @@ const PREVIEW_STARTERS = [
 
 export function JKHomePreview() {
   const navigate = useNavigate();
+  const prefersReduced = useReducedMotion();
   const {
     messages,
     isThinking,
@@ -67,9 +69,9 @@ export function JKHomePreview() {
   useEffect(() => {
     const el = scrollContainerRef.current;
     if (el && shouldAutoScrollRef.current) {
-      el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+      el.scrollTo({ top: el.scrollHeight, behavior: prefersReduced ? 'auto' : 'smooth' });
     }
-  }, [messages, isThinking]);
+  }, [messages, isThinking, prefersReduced]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -114,9 +116,9 @@ export function JKHomePreview() {
                 aria-live="polite"
                 className={cn(
                   visualState === 'error'
-                    ? 'text-rose-500'
+                    ? 'text-rose-600 dark:text-rose-400'
                     : visualState === 'permission-denied'
-                      ? 'text-amber-500'
+                      ? 'text-amber-600 dark:text-amber-400'
                       : visualState === 'disconnected' || visualState === 'muted'
                         ? 'text-[var(--text-muted)]'
                         : 'text-[var(--accent)]'
@@ -147,6 +149,7 @@ export function JKHomePreview() {
           <div className="my-6 flex flex-col items-center text-center">
             <button
               type="button"
+              disabled={isThinking}
               onClick={() => handlePrimaryVoiceAction(() => inputRef.current?.focus())}
               aria-label={
                 isListening

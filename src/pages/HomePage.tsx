@@ -23,7 +23,6 @@ import { Card, SectionHeading } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { ProjectCard } from '@/components/projects/ProjectCard';
 import { HeroSection } from '@/components/hero/HeroSection';
-import { JKHomePreview } from '@/components/assistant/JKHomePreview';
 import {
   Reveal,
   SectionTransition,
@@ -65,7 +64,7 @@ function ExperienceTimeline() {
             {/* Timeline Node Dot */}
             <span
               aria-hidden="true"
-              className={`absolute -left-[22px] sm:-left-[34px] top-6 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 ${
+              className={`absolute -left-[23.5px] sm:-left-[35.5px] top-6 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 ${
                 item.isCurrent
                   ? 'border-[var(--accent)] bg-[var(--bg)] shadow-[0_0_12px_var(--accent-glow)]'
                   : 'border-[var(--border-strong)] bg-[var(--surface)]'
@@ -78,7 +77,7 @@ function ExperienceTimeline() {
               hoverable
               className="p-5 sm:p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-elevated)]"
             >
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-xs text-[var(--accent)]">{item.period}</span>
@@ -100,6 +99,35 @@ function ExperienceTimeline() {
                 {item.description}
               </p>
 
+              {item.employmentPhases && item.employmentPhases.length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {item.employmentPhases.map((phase) => (
+                    <span
+                      key={phase.label}
+                      className="inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--nested)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-secondary)]"
+                    >
+                      {phase.label}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {/* Concise Key Technical Contributions */}
+              <ul className="mt-3.5 space-y-1.5 border-t border-[var(--border-subtle)] pt-3.5">
+                {item.technicalContributions.slice(0, 2).map((contrib) => (
+                  <li
+                    key={contrib}
+                    className="flex items-start gap-2 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                    />
+                    <span>{contrib}</span>
+                  </li>
+                ))}
+              </ul>
+
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {item.technologies.slice(0, 5).map((tech) => (
                   <Badge key={tech} variant="subtle" className="text-[11px]">
@@ -120,25 +148,24 @@ export function HomePage() {
     'JKO Tech | John Kyle Lastimosa — Software Engineer',
     profileData.positioning
   );
-  const featuredProjects = projectsData.filter((p) => p.featured);
-  const allSkillNames = skillGroups.flatMap((g) => g.items.map((item) => item.name));
+  const featuredProjects = projectsData.filter((p) => p.featured).slice(0, 3);
 
   return (
     <PageTransition className="pb-20">
-      {/* 1. HERO SECTION */}
+      {/* 1. HERO + JK AI VOICE INTERFACE */}
       <HeroSection />
 
-      {/* 2. ABOUT & CORE CAPABILITIES */}
+      {/* 2. ENGINEERING CAPABILITIES */}
       <SectionTransition className="py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
           <Reveal>
             <SectionHeading
-              eyebrow="Engineering Background"
+              eyebrow="Engineering Capabilities"
               title="Built for Reliability & Clarity"
               description="Practical full-stack and backend software engineering grounded in enterprise reliability, database integrity, and clean system architecture."
               action={
-                <Link to="/about" className={buttonClasses('outline', 'sm')}>
-                  More About Me <ArrowRight className="h-3.5 w-3.5" />
+                <Link to="/services" className={buttonClasses('outline', 'sm')}>
+                  Explore Services <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               }
             />
@@ -170,14 +197,14 @@ export function HomePage() {
         </div>
       </SectionTransition>
 
-      {/* 3. FEATURED PROJECTS */}
+      {/* 3. FEATURED ENGINEERING PROJECTS */}
       <SectionTransition className="py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
           <Reveal>
             <SectionHeading
-              eyebrow="Selected Work"
-              title="Featured Projects"
-              description="Enterprise systems, live booking and showcase websites, and developer utilities built for clarity and real-world operations."
+              eyebrow="Selected Engineering Work"
+              title="Featured Engineering Projects"
+              description="Three core engineering systems spanning enterprise public-sector healthcare, independent product development, and local-first developer tooling."
               action={
                 <Link to="/projects" className={buttonClasses('outline', 'sm')}>
                   All Projects ({projectsData.length}) <ArrowRight className="h-3.5 w-3.5" />
@@ -189,52 +216,42 @@ export function HomePage() {
           <StaggerContainer className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {featuredProjects.map((project) => (
               <StaggerItem key={project.slug} className="h-full">
-                <ProjectCard project={project} />
+                <ProjectCard project={project} featuredVariant />
               </StaggerItem>
             ))}
           </StaggerContainer>
         </div>
       </SectionTransition>
 
-      {/* 4. TECHNICAL SKILLS + RESTRAINED MARQUEE */}
+      {/* 4. PROFESSIONAL EXPERIENCE PREVIEW */}
       <SectionTransition className="py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
           <Reveal>
             <SectionHeading
-              eyebrow="Technology Stack"
-              title="Tools & Technologies"
-              description="Grouped by engineering layer—focused on dependable production technologies across backend services, databases, and modern web frontends."
+              eyebrow="Career Timeline"
+              title="Professional Experience"
+              description="Public-sector health informatics (Job Order to regular plantilla appointment), multi-tenant enterprise ERP engineering at Eulap, and hospital IT operations."
+              action={
+                <Link to="/experience" className={buttonClasses('outline', 'sm')}>
+                  Full Experience <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              }
             />
           </Reveal>
 
-          {/* Restrained Technology Marquee (pauses on hover/focus, stops on reduced-motion) */}
-          <Reveal delay={0.05}>
-            <div
-              className="jko-marquee-wrapper relative overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)]/80 py-3"
-              aria-label="Core technologies list"
-            >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[var(--surface)] to-transparent"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[var(--surface)] to-transparent"
-              />
-              <div className="jko-marquee-track gap-3 px-3">
-                {[...allSkillNames, ...allSkillNames].map((name, idx) => (
-                  <span
-                    key={`${name}-${idx}`}
-                    tabIndex={idx < allSkillNames.length ? 0 : -1}
-                    aria-hidden={idx >= allSkillNames.length}
-                    className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--nested)] px-3 py-1.5 font-mono text-xs text-[var(--text-secondary)] focus:border-[var(--accent-border)] focus:text-[var(--text-primary)]"
-                  >
-                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-                    {name}
-                  </span>
-                ))}
-              </div>
-            </div>
+          <ExperienceTimeline />
+        </div>
+      </SectionTransition>
+
+      {/* 5. TECHNICAL EXPERTISE */}
+      <SectionTransition className="py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Technical Expertise"
+              title="Core Stack & Infrastructure"
+              description="Categorized production technologies across backend services, relational databases, modern web frontends, and delivery tooling."
+            />
           </Reveal>
 
           <StaggerContainer className="grid gap-5 md:grid-cols-2">
@@ -270,49 +287,46 @@ export function HomePage() {
         </div>
       </SectionTransition>
 
-      {/* 5. EXPERIENCE TIMELINE */}
+      {/* 6. ENGINEERING PHILOSOPHY */}
       <SectionTransition className="py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-10">
           <Reveal>
             <SectionHeading
-              eyebrow="Career Timeline"
-              title="Professional Experience"
-              description="Public-sector health informatics, multi-tenant enterprise ERP development, and clinical IT operations."
+              eyebrow="Engineering Philosophy"
+              title="How I Approach Software Systems"
+              description="Principles that guide architecture, data modeling, and day-to-day delivery across enterprise and independent software."
               action={
-                <Link to="/experience" className={buttonClasses('outline', 'sm')}>
-                  Full Experience <ArrowRight className="h-3.5 w-3.5" />
+                <Link to="/about" className={buttonClasses('outline', 'sm')}>
+                  More About Me <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               }
             />
           </Reveal>
 
-          <ExperienceTimeline />
+          <StaggerContainer className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {profileData.engineeringPhilosophy.map((principle, idx) => (
+              <StaggerItem key={principle.title}>
+                <Card
+                  hoverable
+                  className="h-full p-5 space-y-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-elevated)]"
+                >
+                  <span className="font-mono text-xs font-medium tracking-[0.14em] text-[var(--accent)]">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="text-base font-semibold text-[var(--text-primary)]">
+                    {principle.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {principle.description}
+                  </p>
+                </Card>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
         </div>
       </SectionTransition>
 
-      {/* 6. HOMEPAGE AI ASSISTANT PREVIEW */}
-      <SectionTransition id="jk-assistant" className="py-16 sm:py-20 scroll-mt-20">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
-          <Reveal>
-            <SectionHeading
-              eyebrow="JK — JKO Tech Intelligence"
-              title="Meet the JKO Tech AI Assistant."
-              description="Explore my projects, technical experience, and engineering background through an interactive voice and text conversation."
-              action={
-                <Link to="/ai" className={buttonClasses('outline', 'sm')}>
-                  Open Full AI Page <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              }
-            />
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <JKHomePreview />
-          </Reveal>
-        </div>
-      </SectionTransition>
-
-      {/* 7. CONTACT FINAL CTA */}
+      {/* 7. FINAL CONTACT CTA */}
       <SectionTransition className="pt-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -333,10 +347,10 @@ export function HomePage() {
                     Start a Conversation
                   </p>
                   <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text-primary)]">
-                    Have a project in mind?
+                    Have a project or engineering role in mind?
                   </h2>
                   <p className="text-sm sm:text-base text-[var(--text-secondary)]">
-                    Reach out directly, schedule a technical consultation, or ask JK for quick answers about my engineering background.
+                    Reach out directly, schedule a technical consultation, or open the full JK AI workspace to explore my engineering background.
                   </p>
                 </div>
 

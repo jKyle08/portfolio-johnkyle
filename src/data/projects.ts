@@ -14,37 +14,45 @@ export interface ProjectSectionGroup {
   eyebrow: string;
   title: string;
   description: string;
+  featuredCards?: boolean;
   slugs: string[];
 }
 
 export const PROJECT_SECTIONS: ProjectSectionGroup[] = [
   {
-    id: 'enterprise-systems',
-    eyebrow: 'Production & Enterprise',
-    title: 'Enterprise Systems',
+    id: 'featured-case-studies',
+    eyebrow: 'Technical Case Studies',
+    title: 'Featured Engineering Case Studies',
     description:
-      'Mission-critical public-sector health informatics, multi-tenant ERP suites, and organizational platforms.',
+      'In-depth architectural breakdowns covering public-sector healthcare engineering, independent full-stack product development, and local-first developer tooling.',
+    featuredCards: true,
     slugs: [
       'south-cotabato-one-health-information-system',
-      'eulap-enterprise-erp',
       'paypulse',
+      'json-kit',
     ],
   },
   {
     id: 'websites-showcases',
-    eyebrow: 'Live Web Builds',
-    title: 'Websites & Booking Showcases',
+    eyebrow: 'Website Demonstrations',
+    title: 'Website Demonstrations & Booking Showcases',
     description:
-      'Interactive business websites and direct booking platforms spanning event equipment rentals, sports clubs, boutique hospitality, and streetwear commerce.',
-    slugs: ['casa-gather-rentals', 'verde-court-club', 'balai-narra-resort', 'jk-collection'],
+      'Interactive sample websites and direct booking flows spanning event rentals, pickleball clubs, boutique hospitality, streetwear commerce, and car rental fleets.',
+    slugs: [
+      'casa-gather-rentals',
+      'verde-court-club',
+      'balai-narra-resort',
+      'jk-collection',
+      'lakbay-motors',
+    ],
   },
   {
-    id: 'developer-tools',
-    eyebrow: 'Open Source & Utilities',
-    title: 'Developer Tools & Web Apps',
+    id: 'additional-engineering',
+    eyebrow: 'Enterprise & Experiments',
+    title: 'Additional Enterprise Work & Experiments',
     description:
-      'Client-first engineering utilities and financial modeling web applications published open source.',
-    slugs: ['json-kit', 'amortiflow'],
+      'Prior enterprise ERP engineering tenure and standalone open-source web experiments.',
+    slugs: ['eulap-enterprise-erp', 'amortiflow'],
   },
 ];
 
@@ -53,36 +61,91 @@ export const projectsData: ProjectItem[] = [
     slug: 'south-cotabato-one-health-information-system',
     name: 'South Cotabato One Health Information System',
     shortTitle: 'SCOHIS (One Health)',
-    tagline: 'Enterprise provincial health information platform supporting clinical and supply workflows.',
+    tagline:
+      'Enterprise provincial health information platform supporting clinical intake, patient registry, inter-facility referrals, and central supply workflows.',
     shortDescription:
-      'Unified provincial health information system covering patient registration, ER triage, referral routing, central supply, and inventory operations with API-ready interoperability.',
+      'Provincial healthcare platform built on ASP.NET Core API, ASP.NET MVC/Razor, EF Core, and SQL Server—covering Central Supply, ER Triage, Patient Registration, Patient Registry, Referral routing, and UHC/SILab interoperability.',
     category: 'Enterprise Systems',
     categories: ['Enterprise Systems', 'Web Applications'],
     status: 'Production Deployment',
     featured: true,
+    isCaseStudy: true,
+    featuredRank: '01',
+    featuredCategory: 'Enterprise Healthcare Information System',
+    featuredPositioning: 'Professional Enterprise Contribution',
     confidentialityNote:
-      'Presented at an architectural and functional level to respect government healthcare confidentiality. No patient records, private endpoints, or internal credentials are disclosed.',
-    technologies: ['C#', 'ASP.NET Core', 'ASP.NET MVC', 'SQL Server', 'REST APIs', 'Crystal Reports', 'JavaScript'],
+      'Presented at an architectural and functional level to respect government healthcare confidentiality. No patient records, government credentials, private endpoints, secrets, or restricted internal details are disclosed.',
+    technologies: [
+      'C#',
+      'ASP.NET Core API',
+      'ASP.NET MVC / Razor',
+      'EF Core',
+      'SQL Server',
+      'REST APIs',
+      'Crystal Reports',
+      'JavaScript',
+    ],
     visualAccent: 'cyan',
     caseStudy: {
       overview:
-        'An enterprise health information system built for the Provincial Capitol of South Cotabato to unify clinical intake, patient registry, inter-facility referrals, and central supply inventory workflows across participating health facilities.',
+        'The South Cotabato One Health Information System (SCOHIS) is an enterprise health information platform developed for the Provincial Capitol of South Cotabato. It unifies core clinical intake, emergency triage, longitudinal patient registry, inter-facility referral routing, and central supply inventory workflows across participating provincial health facilities.',
       context:
-        'Public health facilities manage interconnected workflows spanning patient intake, emergency triage, inter-facility referrals, and supply distribution. Coordinating these processes consistently across units requires structured data models, reliable reporting, and standards-aligned interoperability.',
+        'Public health facilities coordinate tightly coupled clinical and operational workflows across emergency departments, admissions, records units, and supply rooms. Without a unified information system, patient handoffs between facilities, inventory tracking across departments, and operational reporting rely on fragmented processes that are difficult to audit and standardize under national Universal Health Care (UHC) directives.',
       objectives: [
-        'Support core clinical intake, triage, patient registry, and facility referral workflows in a unified system.',
-        'Provide structured central supply and inventory workflows with clear auditability across stock requests, adjustments, and transfers.',
-        'Evolve system architecture toward API-ready interoperability aligned with national Universal Health Care (UHC) and UP Manila SILab health information exchange standards.',
+        'Support end-to-end clinical intake, ER triage, patient registration, longitudinal patient registry, and inter-facility referral workflows within a unified platform.',
+        'Provide structured Central Supply inventory management—covering request slips, stock adjustments, inventory transfers, and operational reporting—with clear relational auditability.',
+        'Maintain a clean separation between server-rendered web workflows, ASP.NET Core REST API services, and relational SQL Server persistence via EF Core.',
+        'Align data structures and API contracts incrementally with national UHC and UP Manila Standards and Interoperability Lab (SILab) health information exchange guidance.',
       ],
-      role: 'Computer Programmer (Job Order Employment, October 2024 – Present)',
+      role: 'Computer Programmer (Job Order → Regular Plantilla Appointment, October 2024 – Present)',
+      responsibilitiesSummary:
+        'Working as part of the Provincial Capitol of South Cotabato development team, I build and maintain full-stack and backend modules across clinical intake, referral routing, and central supply workflows while coordinating with fellow engineers and domain stakeholders.',
+      ownershipBreakdown: {
+        myContributions: [
+          'Developed and maintained Central Supply modules including Request Slip, Stock Adjustment, Inventory Transfer, and Inventory Reports.',
+          'Implemented and refined clinical intake and patient-routing workflows across ER Triage, Patient Registration, Patient Registry, Referral routing, and facility/department transfers.',
+          'Authored and tuned ASP.NET Core API endpoints, ASP.NET MVC/Razor views, EF Core data access logic, SQL Server schemas, queries, stored procedures, and Crystal Reports outputs.',
+          'Participated in UP Manila SILab interoperability orientations to align local data models and API contracts with national UHC standards.',
+        ],
+        teamResponsibilities: [
+          'Collaborative engineering across the provincial IT development team covering shared platform infrastructure, authentication, and additional hospital modules.',
+          'Coordination with facility administrators, clinical staff, and provincial health stakeholders on workflow validation and rollout.',
+          'Server administration, internal network security, database operations, and multi-facility deployment management.',
+        ],
+        systemCapabilities: [
+          'Provincial-scale health information platform unifying clinical registration, emergency triage, and patient registry data.',
+          'Inter-facility referral and departmental transfer tracking across participating public health units.',
+          'Centralized supply chain workflows with inventory movement tracking and operational reporting.',
+          'API-ready architecture designed to support standards-based health information exchange.',
+        ],
+      },
       contributions: [
-        'Contributed to backend and full-stack modules across Central Supply, Request Slip, Stock Adjustment, Inventory Transfer, and Inventory Reports.',
-        'Worked on clinical and patient-routing workflows including ER Triage, Patient Registration, Patient Registry, Referral and patient routing, and facility/department transfer workflows.',
-        'Designed and refined SQL Server tables, queries, stored procedures, and Crystal Reports outputs for operational visibility.',
-        'Participated in UP Manila Standards and Interoperability Lab (SILab) orientations to align data structures and API contracts with national UHC frameworks.',
+        'Implemented full-stack features across Central Supply (Request Slip, Stock Adjustment, Inventory Transfer, and Inventory Reports) to keep stock movements traceable across departments.',
+        'Contributed to ER Triage, Patient Registration, Patient Registry, Referral routing, and facility/department transfer workflows across the ASP.NET MVC/Razor frontend and ASP.NET Core API layer.',
+        'Designed and optimized SQL Server tables, queries, stored procedures, and EF Core mappings to preserve relational integrity across clinical and inventory transactions.',
+        'Built and maintained Crystal Reports templates for operational supply and facility reporting.',
+        'Participated in UP Manila Standards and Interoperability Lab (SILab) orientations to help align API payloads and data structures with national UHC interoperability frameworks.',
       ],
       architecture:
-        'Modular .NET web and service architecture backed by Microsoft SQL Server, separating clinical, registry, referral, and supply domains with REST API integration boundaries for inter-facility communication and evolving health information exchange.',
+        'SCOHIS follows a layered .NET enterprise architecture pairing an ASP.NET MVC / Razor web frontend with ASP.NET Core REST API services, Entity Framework Core (EF Core) for structured data access, and Microsoft SQL Server for relational persistence and reporting. Domain modules separate clinical intake, patient registry, referral routing, and central supply operations while exposing clear API boundaries for inter-facility workflows and evolving UHC health information exchange.',
+      architectureHighlights: [
+        {
+          label: 'Presentation Layer',
+          detail:
+            'ASP.NET MVC / Razor views with JavaScript interactivity tailored for clinical intake, triage desks, referral coordinators, and supply staff.',
+        },
+        {
+          label: 'Service & API Layer',
+          detail:
+            'ASP.NET Core REST APIs encapsulating domain validation, referral routing rules, and standards-aligned integration contracts.',
+        },
+        {
+          label: 'Data & Reporting Layer',
+          detail:
+            'EF Core ORM paired with normalized Microsoft SQL Server schemas, stored procedures, and Crystal Reports for operational outputs.',
+        },
+      ],
+      architectureDiagram: 'scohis',
       keyFeatures: [
         'Central Supply & Request Slip processing',
         'Stock Adjustment, Inventory Transfer & Inventory Reports',
@@ -91,20 +154,51 @@ export const projectsData: ProjectItem[] = [
         'Facility & Department Transfer workflows',
         'API-ready interoperability aligned with UHC / SILab standards',
       ],
+      structuredFeatures: [
+        {
+          title: 'Central Supply & Inventory Workflows',
+          description:
+            'Request Slip submission, Stock Adjustment recording, inter-unit Inventory Transfers, and operational Inventory Reports backed by transactional SQL Server persistence.',
+        },
+        {
+          title: 'ER Triage & Patient Registration',
+          description:
+            'Structured emergency intake and patient registration workflows supporting rapid capture of clinical intake data at the point of care.',
+        },
+        {
+          title: 'Patient Registry & Referral Routing',
+          description:
+            'Centralized patient registry lookup paired with inter-facility referral routing and facility/department transfer tracking.',
+        },
+        {
+          title: 'Healthcare Interoperability Readiness',
+          description:
+            'API-ready service boundaries and data modeling aligned incrementally with national Universal Health Care (UHC) and UP Manila SILab standards.',
+        },
+      ],
       challenges: [
-        'Coordinating interconnected clinical and inventory workflows across multiple facility departments without disrupting daily operations.',
-        'Maintaining strict relational data integrity across stock movements, adjustments, and patient routing records.',
-        'Preparing legacy and active modules for standards-based health information exchange.',
+        'Coordinating interconnected clinical intake, referral, and supply workflows across multiple departments without disrupting active facility operations.',
+        'Preserving strict relational data integrity and auditability across inventory transfers, stock adjustments, and patient routing records.',
+        'Bridging established operational modules with evolving national health information exchange (UHC / SILab) standards.',
       ],
       engineeringDecisions: [
-        'Structured modules by operational domain (supply, intake, registry, referrals) so enhancements remain isolated and maintainable.',
-        'Used normalized SQL Server schemas and explicit transaction boundaries for inventory adjustments and transfers.',
-        'Aligned API integration contracts incrementally with national UHC interoperability guidance.',
+        'Organized modules around explicit operational domains (Central Supply, ER Triage, Patient Registry, Referrals) so feature updates remain isolated and maintainable.',
+        'Used normalized SQL Server schemas, EF Core data models, and explicit transaction boundaries to safeguard stock balances and transfer histories.',
+        'Kept ASP.NET Core API contracts decoupled from Razor view logic to support gradual interoperability expansion without rewriting core workflows.',
       ],
       outcome:
-        'Actively deployed in provincial health operations, supporting standardized registration, triage, referral routing, and central supply workflows while progressing toward broader API-ready health information exchange.',
+        'Actively deployed in provincial health operations at the Provincial Capitol of South Cotabato, supporting day-to-day patient registration, ER triage, referral routing, and central supply workflows while continuing to mature toward standards-aligned health information exchange.',
+      currentStatusDetail:
+        'Active production system under ongoing enhancement by the Provincial Capitol of South Cotabato engineering team.',
+      stackGroups: [
+        { label: 'Backend & API', items: ['C#', 'ASP.NET Core API', 'REST APIs'] },
+        { label: 'Frontend', items: ['ASP.NET MVC', 'Razor Views', 'JavaScript'] },
+        { label: 'Data & Reporting', items: ['EF Core', 'SQL Server', 'T-SQL / Stored Procedures', 'Crystal Reports'] },
+        { label: 'Interoperability', items: ['UHC / UP Manila SILab Alignment'] },
+      ],
       visualCaption:
-        'Abstract module map representing clinical intake, patient registry, referral routing, and central supply domains.',
+        'High-level non-confidential architecture of SCOHIS showing ASP.NET MVC/Razor presentation, ASP.NET Core API domain modules, EF Core + SQL Server persistence, Crystal Reports, and UHC/SILab interoperability boundaries.',
+      relatedSlugs: ['eulap-enterprise-erp', 'paypulse', 'json-kit'],
     },
   },
   {
@@ -117,7 +211,7 @@ export const projectsData: ProjectItem[] = [
     category: 'Enterprise Systems',
     categories: ['Enterprise Systems', 'Web Applications'],
     status: 'Enterprise SaaS',
-    featured: true,
+    featured: false,
     confidentialityNote:
       'Client names and proprietary business figures are omitted to respect organizational confidentiality.',
     technologies: ['Java', 'Spring Boot', 'Hibernate / JPA', 'JSP', 'MySQL', 'JasperReports', 'JavaScript', 'Bootstrap'],
@@ -161,80 +255,173 @@ export const projectsData: ProjectItem[] = [
         'Supported multi-year production ERP delivery across multiple client verticals during a three-year engineering tenure at Eulap.',
       visualCaption:
         'Abstract architectural diagram of multi-module ERP services sharing a relational MySQL persistence layer.',
+      relatedSlugs: ['south-cotabato-one-health-information-system', 'paypulse', 'json-kit'],
     },
   },
   {
     slug: 'paypulse',
     name: 'PayPulse',
     shortTitle: 'PayPulse',
-    tagline: 'Payroll and organization management platform built for structured administrative workflows.',
+    tagline:
+      'Independently developed payroll and organization management platform built with React 19, TypeScript, Express, Supabase, and PostgreSQL.',
     shortDescription:
-      'Web platform focused on payroll operations and organization management with clean data modeling and maintainable web architecture.',
+      'Independent full-stack software product for structured organization management, role-scoped authentication, relational PostgreSQL modeling, and incremental payroll workflow administration.',
     category: 'Enterprise Systems',
     categories: ['Enterprise Systems', 'Web Applications'],
-    status: 'Case Study Pending Details',
-    featured: false,
+    status: 'Active Development',
+    featured: true,
+    isCaseStudy: true,
+    featuredRank: '02',
+    featuredCategory: 'Independent Software Product',
+    featuredPositioning: 'Independent Product Development',
     confidentialityNote:
-      'Private infrastructure, credentials, and sensitive security implementation details are intentionally excluded.',
-    verificationNote:
-      'Content placeholder: Additional verified details (confirmed production modules, stack specifics, and rollout status) are awaiting confirmation from John Kyle before publication.',
-    technologies: ['Web Application', 'Backend APIs', 'Relational Database', 'Organization & Payroll Workflows'],
+      'Private infrastructure details, environment credentials, and internal security configurations are intentionally excluded. Feature maturity is transparently labeled across implemented, partially implemented, and planned modules.',
+    technologies: [
+      'React 19',
+      'TypeScript',
+      'Express',
+      'Supabase',
+      'PostgreSQL',
+      'Tailwind CSS',
+    ],
     visualAccent: 'slate',
     caseStudy: {
       overview:
-        'PayPulse is a payroll and organization management platform designed to organize employee records, organizational structures, and payroll workflows in a structured web application.',
+        'PayPulse is an independently developed full-stack web application designed to bring structure to organization management, employee record administration, and payroll workflows. Built with React 19, TypeScript, Express, Supabase, PostgreSQL, and Tailwind CSS, it focuses on clean relational data modeling, clear role boundaries, and maintainable administrative workflows.',
       context:
-        'Managing payroll alongside organizational records requires high accuracy, clear role boundaries, and structured record-keeping to reduce manual errors.',
+        'Small and mid-sized organizations frequently manage employee records, department structures, and recurring payroll preparation across error-prone spreadsheets. Building a reliable product in this domain requires disciplined relational modeling, organization-scoped access control, and a transparent architecture before scaling into complex statutory payroll automation.',
       objectives: [
-        'Centralize organization and payroll management workflows in a cohesive web interface.',
-        'Maintain clear relational models for organizational structure and payroll records.',
-        '[Placeholder: Add confirmed product objectives once verified.]',
+        'Establish a type-safe full-stack foundation separating the React 19 client workspace, Express backend API, and PostgreSQL persistence layer.',
+        'Implement organization-scoped authentication and membership management using Supabase Auth and relational access boundaries.',
+        'Model core organizational entities (organizations, units/departments, roles, and employee profiles) cleanly in PostgreSQL before layering payroll computation workflows.',
+        'Build payroll-related workflows incrementally with explicit separation between implemented foundations, in-progress modules, and planned capabilities.',
       ],
-      role: 'Full-Stack Software Engineer',
+      role: 'Independent Full-Stack Software Engineer (Solo Product Author)',
+      responsibilitiesSummary:
+        'Sole engineer responsible for product architecture, PostgreSQL schema design, Express API implementation, Supabase authentication integration, security boundaries, and the React 19 + Tailwind CSS frontend.',
       contributions: [
-        'Designed and implemented core application workflows for payroll and organization management.',
-        '[Placeholder: Add confirmed backend, frontend, and database contributions once verified.]',
+        'Architected the full-stack application with a React 19 + TypeScript + Tailwind CSS frontend communicating with a structured Express API and Supabase-hosted PostgreSQL database.',
+        'Integrated Supabase authentication and session verification middleware in Express to protect organization-scoped API routes.',
+        'Designed normalized PostgreSQL tables for organizations, user memberships, roles, departments, and employee profiles with explicit foreign-key constraints.',
+        'Implemented organization management views and foundational employee record workflows while structuring payroll period and compensation schemas for iterative expansion.',
+        'Applied security-first practices including server-side input validation, least-privilege organization scoping, and strict separation of client credentials from server secrets.',
       ],
       architecture:
-        'Modern web application separating user interface views, backend business logic, and relational data persistence for payroll and organizational entities.',
+        'PayPulse uses a three-tier web architecture: a React 19 and TypeScript single-page application styled with Tailwind CSS, an Express backend API handling business rules, request validation, and authorization checks, and Supabase providing authentication alongside a relational PostgreSQL database. Sensitive mutations and organization-level authorization are enforced server-side rather than trusting client state.',
+      architectureHighlights: [
+        {
+          label: 'Frontend Workspace',
+          detail:
+            'React 19, TypeScript, and Tailwind CSS providing responsive organization administration views and typed API client contracts.',
+        },
+        {
+          label: 'Express Backend API',
+          detail:
+            'Modular Express route handlers, authentication middleware, input validation, and domain logic separating UI concerns from database operations.',
+        },
+        {
+          label: 'Supabase & PostgreSQL',
+          detail:
+            'Supabase Auth for identity and session management paired with a normalized PostgreSQL schema enforcing relational integrity across organizations and employees.',
+        },
+      ],
+      architectureDiagram: 'paypulse',
       keyFeatures: [
-        'Organization management workflows',
-        'Payroll management structure',
-        '[Placeholder: Add confirmed feature set once verified.]',
+        'Authentication and session handling powered by Supabase Auth and Express middleware (Implemented)',
+        'Organization creation, unit/department structure, and membership role boundaries (Implemented)',
+        'Normalized PostgreSQL relational schema for organizations and employee records (Implemented)',
+        'Payroll period setup and compensation/deduction structure modeling (Partially Implemented)',
+        'Automated payslip generation, statutory tax/contribution rulesets, and multi-step payroll approvals (Planned)',
+      ],
+      structuredFeatures: [
+        {
+          title: 'Authentication & Session Security',
+          description:
+            'User sign-in, session management via Supabase Auth, and Express API token verification middleware protecting administrative endpoints.',
+          status: 'Implemented',
+        },
+        {
+          title: 'Organization & Structure Management',
+          description:
+            'Multi-organization workspace modeling, department/unit administration, and role-scoped membership boundaries.',
+          status: 'Implemented',
+        },
+        {
+          title: 'Relational PostgreSQL Schema & Employee Records',
+          description:
+            'Normalized PostgreSQL tables on Supabase capturing organization profiles, employee records, and referential integrity constraints.',
+          status: 'Implemented',
+        },
+        {
+          title: 'Payroll Period & Compensation Workflows',
+          description:
+            'Foundational data models and administrative workflows for pay periods, earnings/deduction structures, and draft payroll preparation.',
+          status: 'Partially Implemented',
+        },
+        {
+          title: 'Audit Trail & Administrative Summaries',
+          description:
+            'Structured change tracking and summary views for reviewing organization and payroll configuration updates.',
+          status: 'Partially Implemented',
+        },
+        {
+          title: 'Automated Payslips & Statutory Computation',
+          description:
+            'End-to-end automated payslip export, localized statutory tax/contribution calculation rulesets, and multi-stage approval workflows.',
+          status: 'Planned',
+        },
       ],
       challenges: [
-        'Modeling payroll and organizational relationships cleanly while keeping workflows understandable for administrators.',
+        'Designing multi-organization relational schemas in PostgreSQL so tenant boundaries remain unambiguous as payroll entities grow in complexity.',
+        'Balancing rapid solo iteration with strict security discipline around authentication, role scoping, and server-side validation.',
+        'Keeping payroll domain models flexible enough to support varying pay frequencies and deduction rules without over-engineering early milestones.',
       ],
       engineeringDecisions: [
-        'Prioritized strict data integrity and modular domain separation for payroll-related entities.',
-        '[Placeholder: Add confirmed stack and architectural decisions once verified.]',
+        'Paired Supabase Auth and PostgreSQL with an explicit Express API layer so business rules, validation, and authorization stay centralized and testable on the server.',
+        'Used strict TypeScript across client and API layers to keep request/response contracts aligned as schemas evolve.',
+        'Prioritized core identity, organization boundaries, and relational employee modeling before implementing automated payroll calculation engines.',
       ],
       outcome:
-        '[Placeholder: Confirmed deployment status and verified outcome to be added upon review.]',
+        'Currently in active independent development (pre-production). Core application architecture, Supabase authentication, organization management, and foundational PostgreSQL schemas are implemented; payroll run preparation is partially implemented, while automated payslip generation and statutory calculation modules remain planned.',
+      currentStatusDetail:
+        'Pre-production independent software product — no live commercial deployment or production payroll processing claims are made at this stage.',
+      stackGroups: [
+        { label: 'Frontend', items: ['React 19', 'TypeScript', 'Tailwind CSS'] },
+        { label: 'Backend API', items: ['Express', 'Node.js', 'REST APIs'] },
+        { label: 'Auth & Database', items: ['Supabase', 'PostgreSQL'] },
+      ],
       visualCaption:
-        'Abstract system diagram of organization structure and payroll workflow modules.',
+        'System architecture of PayPulse showing the React 19 + TypeScript client, Express API with auth/validation middleware, and Supabase Auth + PostgreSQL relational data platform.',
+      relatedSlugs: ['south-cotabato-one-health-information-system', 'json-kit', 'eulap-enterprise-erp'],
     },
   },
   {
     slug: 'json-kit',
     name: 'JSON Kit',
     shortTitle: 'JSON Kit',
-    tagline: 'Local-first, offline-ready browser studio for editing, validating, diffing, and transforming JSON.',
+    tagline:
+      'Local-first, offline-ready browser studio for formatting, validating, exploring, diffing, and transforming JSON with zero backend persistence.',
     shortDescription:
-      'Zero-persistence developer toolkit featuring a multi-tab Monaco Editor, Ajv Draft 2020-12 schema validation, virtualized Tree/Table views, JSON diffing, format converters, and code generation.',
+      'Open-source, local-first developer toolkit featuring a multi-tab Monaco Editor, Ajv Draft 2020-12 schema validation, virtualized Tree/Table views, JSON diffing, format converters, and code generation.',
     category: 'Developer Tools',
     categories: ['Developer Tools', 'Web Applications', 'Personal Projects'],
     status: 'Open Source PWA',
     featured: true,
+    isCaseStudy: true,
+    featuredRank: '03',
+    featuredCategory: 'Developer Productivity Tool',
+    featuredPositioning: 'Independent Developer Tool',
     technologies: [
+      'React 19',
       'TypeScript',
-      'React',
       'Monaco Editor',
       'Zustand',
       'Tailwind CSS',
       'Ajv',
       'TanStack Virtual',
       'Vite PWA',
+      'Vitest',
+      'Playwright',
     ],
     links: {
       github: 'https://github.com/jKyle08/jk-json-studio',
@@ -242,45 +429,109 @@ export const projectsData: ProjectItem[] = [
     visualAccent: 'cyan',
     caseStudy: {
       overview:
-        'JSON Kit (jk-json-studio) is a local-first, offline-ready progressive web application engineered for developers working with JSON payloads—combining editing, validation, exploration, diffing, conversion, and code generation with zero backend persistence.',
+        'JSON Kit (jk-json-studio) is an open-source, local-first, offline-ready Progressive Web Application (PWA) built for developers who inspect, validate, compare, and transform JSON payloads daily. Every operation—from Monaco code editing and JSON Schema validation to diffing and format conversion—executes entirely inside the browser with zero backend persistence.',
       context:
-        'Many online JSON utilities upload payloads to third-party servers, struggle with large documents, or scatter common tasks (formatting, schema validation, diffing, format conversion, and type generation) across separate tools.',
+        'Engineers frequently paste API responses, configuration files, and internal payloads into web-based JSON tools. Many existing utilities transmit payloads to remote servers, freeze on large nested documents, or force developers to jump between separate websites for formatting, schema validation, diffing, format conversion, and type generation.',
       objectives: [
-        'Run 100% client-side with a strict zero-persistence architecture (no backend or external document storage).',
-        'Support large JSON payloads smoothly through virtualized Tree and Table views.',
-        'Consolidate editing, JSON Schema validation, diffing, format conversion, and code generation in one clean workspace.',
+        'Guarantee a 100% local-first, privacy-conscious architecture where JSON payloads never leave the browser and no backend database exists.',
+        'Deliver a fast, developer-focused workspace combining formatting, validation, exploration, diffing, conversion, and code generation in one cohesive UI.',
+        'Keep large, deeply nested JSON documents responsive through virtualized Tree and Table rendering.',
+        'Publish the tool as an offline-capable open-source PWA backed by automated unit and end-to-end tests.',
       ],
-      role: 'Creator & Engineer',
+      role: 'Creator & Engineer (Independent Open-Source Author)',
+      responsibilitiesSummary:
+        'Designed, engineered, tested, and published the entire client-side application, state architecture, processing utilities, UI layout, and PWA configuration.',
       contributions: [
         'Built a multi-tab Monaco Editor workspace supporting strict JSON and JSONC modes, split view, formatting, minification, and recursive key sorting.',
         'Implemented virtualized Tree and Table explorers powered by TanStack Virtual with JSON Pointer and JSONPath search, filtering, and CSV export.',
         'Engineered Side-by-Side, Unified, and Tree JSON diff modes with array matching and path-ignore options.',
-        'Integrated Ajv Draft 2020-12 JSON Schema validation, bidirectional YAML/CSV/XML converters with XXE/DOCTYPE protection, TypeScript/C#/Java code generators, and deterministic mock data generation.',
+        'Integrated Ajv Draft 2020-12 JSON Schema validation, bidirectional YAML/CSV/XML converters with XXE/DOCTYPE safeguards, TypeScript/C#/Java code generators, and deterministic mock data generation.',
+        'Configured offline-ready Vite PWA packaging and automated verification using Vitest and Playwright.',
       ],
       architecture:
-        'Client-only React 19 and TypeScript SPA packaged as an offline-ready Vite PWA, using Zustand for workspace state, Monaco Editor for code editing, TanStack Virtual for high-row-count rendering, and Vitest + Playwright for verification.',
+        'JSON Kit is a strictly client-only React 19 and TypeScript SPA bundled as an offline-ready Vite PWA. Workspace tabs and preferences live in Zustand state, code editing runs inside Monaco Editor, large hierarchical structures render lazily through TanStack Virtual, and all parsing, validation (Ajv Draft 2020-12), diffing, conversion, and code generation execute locally in the browser runtime with zero network calls for user payloads.',
+      architectureHighlights: [
+        {
+          label: 'Zero-Persistence Privacy Boundary',
+          detail:
+            'No backend API, no external document upload, and no remote storage—all payload processing stays strictly inside the local browser session.',
+        },
+        {
+          label: 'Modular Client Processing Engines',
+          detail:
+            'Independent local modules for formatting/validation, Ajv Draft 2020-12 schema checking, structural diffing, YAML/CSV/XML conversion, and TS/C#/Java code generation.',
+        },
+        {
+          label: 'High-Volume UI Virtualization',
+          detail:
+            'TanStack Virtual powers the Tree and Table explorers so deeply nested or large arrays stay interactive without DOM bloat.',
+        },
+      ],
+      architectureDiagram: 'json-kit',
       keyFeatures: [
-        'Multi-tab Monaco Editor with JSON / JSONC, formatting, minification, and key sorting',
-        'Virtualized Tree View and Table View with JSONPath / JSON Pointer search',
-        'Side-by-Side, Unified, and Tree JSON Diff engine',
+        'Multi-tab Monaco Editor with JSON / JSONC, formatting, minification, and recursive key sorting',
+        'Virtualized Tree View and Table View with JSONPath / JSON Pointer search and CSV export',
+        'Side-by-Side, Unified, and Tree JSON Diff engine with array matching and path-ignore options',
         'Ajv Draft 2020-12 JSON Schema Validator',
-        'Bidirectional JSON ↔ YAML / CSV / XML converters',
-        'Code Generator for TypeScript, C#, and Java + schema-driven mock data generator',
-        'Offline-ready PWA with zero backend data storage',
+        'Bidirectional JSON ↔ YAML / CSV / XML converters with XXE/DOCTYPE protection',
+        'Code Generator for TypeScript, C#, and Java plus schema-driven deterministic mock data generation',
+        'Offline-ready Vite PWA with zero backend persistence',
+      ],
+      structuredFeatures: [
+        {
+          title: 'Multi-Tab Monaco Editor & Formatter',
+          description:
+            'Strict JSON and JSONC modes, split view, one-click formatting, minification, and recursive key sorting for predictable diffs.',
+        },
+        {
+          title: 'Ajv Draft 2020-12 Schema Validation',
+          description:
+            'Client-side JSON Schema validation surfacing precise structural and type diagnostics directly in the workspace.',
+        },
+        {
+          title: 'Virtualized Tree & Table Explorers',
+          description:
+            'TanStack Virtual-backed Tree and Table views with JSONPath / JSON Pointer search, filtering, and CSV export for large payloads.',
+        },
+        {
+          title: 'Multi-Mode JSON Diff Engine',
+          description:
+            'Side-by-Side, Unified, and Tree comparison modes supporting array matching and path-ignore rules.',
+        },
+        {
+          title: 'Safe Format Converters & Code Generation',
+          description:
+            'Bidirectional JSON ↔ YAML, CSV, and XML converters (with XXE/DOCTYPE safeguards), plus TypeScript, C#, and Java type generators and deterministic mock data generation.',
+        },
+        {
+          title: 'Local-First Privacy & Offline PWA',
+          description:
+            '100% browser-based execution with zero backend persistence and offline-ready Vite PWA packaging.',
+        },
       ],
       challenges: [
-        'Keeping Tree and Table inspection responsive on large, deeply nested JSON documents.',
-        'Supporting non-destructive editing and safe parsing when converting XML or malformed payloads.',
+        'Maintaining smooth scrolling and search responsiveness across large, deeply nested JSON documents in Tree and Table views.',
+        'Handling malformed JSON/JSONC inputs and XML conversions safely without freezing the UI thread or introducing parser vulnerabilities.',
+        'Organizing dense developer tooling (editor, tree, table, diff, schema, converters, codegen) into a clean, uncluttered interface.',
       ],
       engineeringDecisions: [
-        'Adopted TanStack Virtual for lazy tree/table rendering instead of naive DOM expansion.',
-        'Enforced strict local-first execution with no backend persistence so sensitive payloads never leave the browser.',
-        'Added XXE/DOCTYPE safeguards in XML conversion and automated test coverage with Vitest and Playwright.',
+        'Adopted TanStack Virtual for Tree and Table explorers instead of naive recursive DOM rendering.',
+        'Enforced a strict local-first, zero-persistence architecture so developers can safely inspect sensitive API payloads without external transmission.',
+        'Added explicit XXE/DOCTYPE safeguards in XML conversion and verified critical workflows with Vitest unit tests and Playwright E2E tests.',
       ],
       outcome:
-        'Published as an open-source, offline-ready developer toolkit on GitHub (`jKyle08/jk-json-studio`).',
+        'Published as an open-source, offline-ready developer productivity tool on GitHub (`jKyle08/jk-json-studio`), providing a unified local-first workspace for JSON editing, validation, diffing, conversion, and code generation.',
+      currentStatusDetail:
+        'Open-source release available on GitHub with local-first PWA support and Vitest + Playwright test coverage.',
+      stackGroups: [
+        { label: 'Core App & State', items: ['React 19', 'TypeScript', 'Zustand', 'Tailwind CSS'] },
+        { label: 'Editor & Rendering', items: ['Monaco Editor', 'TanStack Virtual'] },
+        { label: 'Validation & Packaging', items: ['Ajv (Draft 2020-12)', 'Vite PWA'] },
+        { label: 'Testing', items: ['Vitest', 'Playwright'] },
+      ],
       visualCaption:
-        'Abstract representation of JSON Kit workspace: Monaco editor, virtualized tree explorer, diff engine, and schema validator.',
+        'Client-only local-first architecture of JSON Kit inside the browser sandbox—combining Monaco Editor, Zustand workspace state, processing engines, virtualized explorers, and offline PWA packaging with zero backend persistence.',
+      relatedSlugs: ['paypulse', 'south-cotabato-one-health-information-system', 'amortiflow'],
     },
   },
   {
@@ -347,7 +598,7 @@ export const projectsData: ProjectItem[] = [
     category: 'Websites',
     categories: ['Websites', 'Web Applications', 'Personal Projects'],
     status: 'Live Sample Website',
-    featured: true,
+    featured: false,
     technologies: [
       'React',
       'Vite',
@@ -412,7 +663,7 @@ export const projectsData: ProjectItem[] = [
     category: 'Websites',
     categories: ['Websites', 'Web Applications', 'Personal Projects'],
     status: 'Live Sample Website',
-    featured: true,
+    featured: false,
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Responsive Design', 'Netlify'],
     links: {
       live: 'https://jk-collection-starter.netlify.app/',
@@ -466,7 +717,7 @@ export const projectsData: ProjectItem[] = [
     category: 'Websites',
     categories: ['Websites', 'Web Applications', 'Personal Projects'],
     status: 'Live Sample Website',
-    featured: true,
+    featured: false,
     technologies: [
       'React',
       'Vite',
@@ -531,7 +782,7 @@ export const projectsData: ProjectItem[] = [
     category: 'Websites',
     categories: ['Websites', 'Web Applications', 'Personal Projects'],
     status: 'Live Sample Website',
-    featured: true,
+    featured: false,
     technologies: [
       'React',
       'Vite',
@@ -597,7 +848,7 @@ export const projectsData: ProjectItem[] = [
     category: 'Websites',
     categories: ['Websites', 'Web Applications', 'Personal Projects'],
     status: 'Live Sample Website',
-    featured: true,
+    featured: false,
     technologies: [
       'React',
       'Vite',
@@ -656,4 +907,29 @@ export const projectsData: ProjectItem[] = [
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {
   return projectsData.find((p) => p.slug === slug);
+}
+
+export function getRelatedProjects(slug: string, limit = 3): ProjectItem[] {
+  const current = getProjectBySlug(slug);
+  if (!current) return projectsData.slice(0, limit);
+
+  const bySlug = new Map(projectsData.map((p) => [p.slug, p]));
+  const explicit = (current.caseStudy.relatedSlugs ?? [])
+    .map((s) => bySlug.get(s))
+    .filter((p): p is ProjectItem => p !== undefined && p.slug !== slug);
+
+  if (explicit.length >= limit) {
+    return explicit.slice(0, limit);
+  }
+
+  const seen = new Set<string>([slug, ...explicit.map((p) => p.slug)]);
+  const fallback = projectsData
+    .filter((p) => !seen.has(p.slug))
+    .sort((a, b) => {
+      const aScore = (a.category === current.category ? 2 : 0) + (a.featured ? 1 : 0);
+      const bScore = (b.category === current.category ? 2 : 0) + (b.featured ? 1 : 0);
+      return bScore - aScore;
+    });
+
+  return [...explicit, ...fallback].slice(0, limit);
 }
