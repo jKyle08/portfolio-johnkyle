@@ -112,7 +112,7 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
     };
   }
 
-  if (/(json kit|json-kit|json studio|amortiflow|paypulse|jk collection|jk-collection|merch|streetwear|balai narra|balai-narra|resort booking|resort-booking|jk-resort|sanctuary|verde court|verde-court|pickleball|court booking|casa gather|casa-gather|event rental|jkeventrental)/.test(q)) {
+  if (/(json kit|json-kit|json studio|amortiflow|paypulse|jk collection|jk-collection|merch|streetwear|balai narra|balai-narra|resort booking|resort-booking|jk-resort|sanctuary|verde court|verde-court|pickleball|court booking|casa gather|casa-gather|event rental|jkeventrental|lakbay motors|lakbay-motors|car rental|jk-car-rental|chauffeur fleet)/.test(q)) {
     if (q.includes('json')) {
       return {
         reply:
@@ -152,6 +152,13 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
       return {
         reply:
           'Casa Gather Rentals is a live sample event furniture and equipment rental web app built with React, Vite, React Router, Tailwind CSS, and Framer Motion. It features 4 turnkey guest packages, 14 à la carte catalog items across 6 categories, a 3-step multi-day quote builder with delivery tiers, a filterable styling gallery, and WhatsApp/email handoff. You can view it live at https://jkeventrental.netlify.app/.',
+        actions: pickActions(['open_projects']),
+      };
+    }
+    if (/(lakbay motors|lakbay-motors|car rental|jk-car-rental|chauffeur fleet)/.test(q)) {
+      return {
+        reply:
+          'Lakbay Motors is a live sample Philippine car rental and chauffeur fleet web app for Makati & NAIA built with React, Vite, React Router, Tailwind CSS, and Framer Motion. It features 6 automatic fleet models across 4 classes, a 3-step instant rate estimator with self-drive or chauffeur pricing, multi-day discounts, handover hubs, booking voucher generation, and WhatsApp/email dispatch. You can view it live at https://jk-car-rental.netlify.app/.',
         actions: pickActions(['open_projects']),
       };
     }
@@ -223,7 +230,7 @@ export function answerFromVerifiedKnowledge(rawQuestion: string): FallbackReply 
   if (/(enterprise|project|portfolio|built|developed|systems)/.test(q)) {
     return {
       reply:
-        'John Kyle has worked on enterprise systems including the South Cotabato One Health Information System (enterprise healthcare), Eulap Enterprise ERP (multi-tenant business suite), and PayPulse (payroll and organization management), plus live websites like Casa Gather Rentals (event equipment rentals & quote builder), Verde Court Club (pickleball court booking), Balai Narra Resort & Sanctuary (resort booking), and JK Collection (streetwear merch), as well as open-source tools like JSON Kit and AmortiFlow.',
+        'John Kyle has worked on enterprise systems including the South Cotabato One Health Information System (enterprise healthcare), Eulap Enterprise ERP (multi-tenant business suite), and PayPulse (payroll and organization management), plus live websites like Lakbay Motors (car rental & chauffeur booking), Casa Gather Rentals (event equipment rentals & quote builder), Verde Court Club (pickleball court booking), Balai Narra Resort & Sanctuary (resort booking), and JK Collection (streetwear merch), as well as open-source tools like JSON Kit and AmortiFlow.',
       actions: pickActions(['open_projects', 'open_experience']),
     };
   }

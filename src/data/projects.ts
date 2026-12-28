@@ -586,6 +586,72 @@ export const projectsData: ProjectItem[] = [
         'Abstract editorial layout representing turnkey event packages, à la carte rental catalog, and multi-day quote calculation flow.',
     },
   },
+  {
+    slug: 'lakbay-motors',
+    name: 'Lakbay Motors',
+    shortTitle: 'Lakbay Motors',
+    tagline:
+      'Philippine car rental & chauffeur fleet showcase with interactive 3-step booking and instant rate estimator.',
+    shortDescription:
+      'Sample car rental and chauffeur fleet web application for Makati & NAIA featuring 6 automatic Philippine fleet models across 4 classes, a 3-step instant rate estimator with self-drive or chauffeur pricing, multi-day discounts, handover hubs, booking voucher generation, and WhatsApp/email dispatch.',
+    category: 'Websites',
+    categories: ['Websites', 'Web Applications', 'Personal Projects'],
+    status: 'Live Sample Website',
+    featured: true,
+    technologies: [
+      'React',
+      'Vite',
+      'React Router',
+      'Tailwind CSS',
+      'Framer Motion',
+      'Responsive Design',
+      'Netlify',
+    ],
+    links: {
+      live: 'https://jk-car-rental.netlify.app/',
+    },
+    visualAccent: 'slate',
+    caseStudy: {
+      overview:
+        'Lakbay Motors ("Explore the Philippines on your own schedule.") is a sample Philippine car rental and chauffeur fleet web application for Makati & NAIA, Metro Manila—allowing travelers, families, and corporate teams to browse automatic vehicles and reserve with transparent PHP pricing.',
+      context:
+        'Travelers and local renters booking vehicles in Metro Manila or arriving at NAIA Terminals 1–4 often deal with opaque pricing, separate chauffeur quotes, and manual messaging just to estimate a multi-day trip. Presenting clear daily rates, automatic multi-day discounts, hub delivery fees, and optional add-ons upfront makes booking fast and trustworthy.',
+      objectives: [
+        'Showcase 6 automatic Philippine fleet models across 4 vehicle classes (Sedans, MPVs, SUVs, and Vans) with full specs, road-trip highlights, and rental requirements.',
+        'Provide a 3-step Instant Rate Estimator supporting availability calendar selection, Self-Drive vs. With Chauffeur modes, 4 handover/delivery hubs, optional add-ons, and automatic 3–6 day (10%) and 7+ day (15%) multi-day discounts.',
+        'Generate a shareable and printable booking voucher with unique reference codes and zero-backend WhatsApp, email, and clipboard dispatch handoff.',
+      ],
+      role: 'Creator & Engineer',
+      contributions: [
+        'Built the multi-page car rental application spanning Home, Fleet & Daily Rates with URL-synced category filters, Vehicle Detail & Booking pages, Booking Confirmation voucher view, filterable Photo Gallery with modal lightbox, and Hubs & Contact.',
+        'Engineered the sticky 3-step Instant Rate Estimator (Dates & Options, Renter Details, Review) featuring an interactive availability calendar, pickup/return time slots, Self-Drive vs. Chauffeur toggle (dynamically adding daily driver fees and waiving self-drive security deposits), 4 Metro Manila/NAIA handover hubs, and 4 optional add-ons.',
+        'Implemented automatic multi-day base-rate discount calculations (10% off for 3–6 days, 15% off for 7+ days) with real-time itemized PHP breakdowns.',
+        'Created a printable Booking Voucher confirmation screen with generated reference codes and prefilled WhatsApp, email, and clipboard-copy dispatch handoffs.',
+      ],
+      architecture:
+        'Client-side React SPA bundled with Vite and React Router with route-level code splitting, styled with Tailwind CSS custom editorial tokens (Cormorant Garamond, Plus Jakarta Sans, JetBrains Mono), enhanced with Framer Motion scroll reveals, and deployed on Netlify.',
+      keyFeatures: [
+        '6 automatic Philippine fleet models across 4 classes (Economy/Executive Sedans, 7–8 Seater MPVs, Premium SUV, and 12-Seater Grandia Van) with URL-synced filtering',
+        '3-step Instant Rate Estimator with interactive availability calendar, pickup/return time selectors, and live itemized PHP pricing',
+        'Self-Drive vs. With Chauffeur mode toggle with automatic security deposit waiver for chauffeur bookings',
+        'Automatic multi-day discounts (10% for 3–6 days, 15% for 7+ days), 4 handover/delivery hubs (Makati CBD, BGC/Ortigas/Rockwell, NAIA Terminals 1–4, Alabang/Parañaque/QC), and 4 optional add-ons (Autosweep/Easytrip RFID Kit, ISOFIX seat, 5G Pocket Wi-Fi, Full Coverage Waiver)',
+        'Printable Booking Confirmation voucher with unique reference code plus prefilled WhatsApp, email, and clipboard-copy dispatch handoff',
+        'Filterable fleet & scenic Philippine photo gallery with full-resolution lightbox modal and custom fleet inquiry desk',
+      ],
+      challenges: [
+        'Accurately computing multi-day discount tiers, flat vs. per-day add-ons, handover hub delivery fees, and dynamic chauffeur/deposit rules entirely client-side without pricing discrepancies.',
+        'Combining an editorial hospitality aesthetic with dense fleet specifications, rental policies, and a multi-step booking estimator across mobile and desktop screens.',
+      ],
+      engineeringDecisions: [
+        'Centralized booking pricing rules in deterministic client-side state so toggling between Self-Drive and Chauffeur, changing dates, or adding hub delivery and accessories updates totals and deposit status instantaneously.',
+        'Paired URL-driven fleet category filtering with zero-backend voucher generation and prefilled WhatsApp/email dispatch links for immediate reservations desk handoff.',
+      ],
+      outcome:
+        'Deployed live on Netlify (`jk-car-rental.netlify.app`) as a sample Philippine car rental and chauffeur fleet showcase and booking web application.',
+      visualCaption:
+        'Abstract editorial layout representing Philippine car rental fleet classes, self-drive and chauffeur rate estimation, and booking voucher flow.',
+    },
+  },
 ];
 
 export function getProjectBySlug(slug: string): ProjectItem | undefined {
